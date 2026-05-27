@@ -78,9 +78,9 @@ export default function TestimonialsSection() {
           viewport={{ once: true }}
           className="flex justify-center gap-5 [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)] max-h-[480px] md:max-h-[600px] overflow-hidden mb-12 md:mb-16"
         >
-          <TestimonialsColumn testimonials={firstColumn} duration={18} />
-          <TestimonialsColumn testimonials={secondColumn} className="hidden md:block" duration={22} />
-          <TestimonialsColumn testimonials={thirdColumn} className="hidden lg:block" duration={20} />
+          <TestimonialsColumn testimonials={firstColumn} duration={14} />
+          <TestimonialsColumn testimonials={secondColumn} className="hidden md:block" duration={16} reverse />
+          <TestimonialsColumn testimonials={thirdColumn} className="hidden lg:block" duration={14} />
         </motion.div>
 
         {/* Tagline + CTA */}
@@ -92,7 +92,7 @@ export default function TestimonialsSection() {
           className="text-center"
         >
           <p className="text-xl md:text-3xl font-bold text-[#1C1C1C] mb-6 md:mb-8">
-            Sua jornada começa aqui. Seja o nosso próximo piloto!
+            E você será o nosso próximo piloto!
           </p>
           <CTAButton
             href="https://wa.me/5571991011008"
