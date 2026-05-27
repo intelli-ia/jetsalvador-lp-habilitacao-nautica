@@ -64,7 +64,7 @@ export function FinalCTASection() {
 
       {/* ── Bento grid — ocupa todo o background ── */}
       <div
-        className="hidden xl:grid absolute inset-0"
+        className="grid absolute inset-0"
         style={{
           gridTemplateColumns: "repeat(12, 1fr)",
           gridTemplateRows: "repeat(6, 1fr)",
@@ -89,18 +89,18 @@ export function FinalCTASection() {
       </div>
 
       {/* ── Overlay escuro sobre o bento ── */}
-      <div className="hidden xl:block absolute inset-0 bg-black/50 z-[5] pointer-events-none" />
+      <div className="absolute inset-0 bg-black/50 z-[5] pointer-events-none" />
 
       {/* ── Center copy ── */}
       <div
-        className="relative z-10 flex items-center justify-center py-20 px-6 xl:px-[160px]"
+        className="relative z-10 flex items-center justify-center py-10 md:py-20 px-4 md:px-6 xl:px-[160px]"
         style={{ minHeight: 900 }}
       >
         {/* Glass rectangle */}
         <div
-          className="relative z-20 max-w-5xl w-full rounded-3xl px-12 py-8"
+          className="relative z-20 max-w-5xl w-full rounded-3xl px-5 py-6 md:px-12 md:py-8"
           style={{
-            background: "rgba(255, 255, 255, 0.04)",
+            background: "rgba(255, 255, 255, 0.10)",
             backdropFilter: "blur(12px)",
             WebkitBackdropFilter: "blur(12px)",
             border: "1px solid rgba(255, 255, 255, 0.08)",
@@ -114,16 +114,14 @@ export function FinalCTASection() {
               viewport={{ once: true }}
               className="mb-8"
             >
-              <span className="inline-block text-[#00B8D9] font-semibold text-sm uppercase tracking-widest mb-4">
-                Sua jornada começa agora
-              </span>
-              <h2 className="font-title text-3xl md:text-5xl font-bold text-white leading-tight mb-5">
+<h2 className="font-title text-3xl md:text-5xl font-bold text-white leading-tight mb-5">
                 Tire sua habilitação náutica com quem mais entende{"\u00A0"}do{"\u00A0"}assunto.
               </h2>
-              <p className="text-white/60 text-lg font-light leading-relaxed">
+              <p className="text-white text-lg font-light leading-relaxed">
                 Mais de 500 alunos formados, 95% de aprovação nos exames oficiais
-                e 15 anos de experiência na Baía de Todos os Santos. Sua
-                habilitação está em boas mãos.
+                e 15 anos de experiência na Baía de Todos os Santos.
+                <br /><br />
+                Sua habilitação está em boas mãos.
               </p>
             </motion.div>
 
