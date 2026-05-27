@@ -63,16 +63,17 @@ export default function ProcessSection() {
   const s4Opacity = useTransform(scrollYProgress, [0.76, 0.83, 1.0], [0, 1, 1]);
   const s4Y       = useTransform(scrollYProgress, [0.76, 0.83, 1.0], [22, 0, 0]);
 
-  // CTA desktop: latch — uma vez visível, nunca desaparece
-  const [ctaVisible, setCtaVisible] = useState(false);
   // CTA mobile: latch — aparece junto com bloco 05 (0.76)
   const [block5Shown, setBlock5Shown] = useState(false);
   useEffect(() => {
     return scrollYProgress.on("change", (v) => {
-      if (v >= 0.90) setCtaVisible(true);
       if (v >= 0.76) setBlock5Shown(true);
     });
   }, [scrollYProgress]);
+
+  // CTA desktop: mesmo mecanismo do bloco 05, keypoints explícitos
+  const ctaOpacity = useTransform(scrollYProgress, [0, 0.89, 0.97, 1.0], [0, 0, 1, 1]);
+  const ctaY       = useTransform(scrollYProgress, [0, 0.89, 0.97, 1.0], [22, 22, 0, 0]);
 
   // Zoom leve progressivo na imagem de fundo (desktop)
   const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
@@ -199,8 +200,8 @@ export default function ProcessSection() {
               />
             </div>
 
-            {/* CTA desktop — latch: aparece uma vez e fica fixo */}
-            <div className={`hidden md:flex items-center gap-10 transition-all duration-700 ease-out ${ctaVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[22px]"}`}>
+            {/* CTA desktop — mesmo comportamento do bloco 05 */}
+            <motion.div style={{ opacity: ctaOpacity, y: ctaY }} className="hidden md:flex items-center gap-10">
               <span
                 aria-hidden
                 className="flex-shrink-0 font-title font-bold leading-none text-transparent text-[185px] select-none pointer-events-none"
@@ -213,7 +214,7 @@ export default function ProcessSection() {
                 rel="noopener noreferrer"
                 label="Quero Tirar Minha Habilitação"
               />
-            </div>
+            </motion.div>
 
           </div>
         </div>
