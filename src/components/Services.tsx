@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { CTAButton } from "@/components/ui/CTAButton";
@@ -63,13 +63,9 @@ export default function ProcessSection() {
   const s4Opacity = useTransform(scrollYProgress, [0.76, 0.83, 1.0], [0, 1, 1]);
   const s4Y       = useTransform(scrollYProgress, [0.76, 0.83, 1.0], [22, 0, 0]);
 
-  // CTA mobile: latch — aparece junto com bloco 05 (0.76)
-  const [block5Shown, setBlock5Shown] = useState(false);
-  useEffect(() => {
-    return scrollYProgress.on("change", (v) => {
-      if (v >= 0.76) setBlock5Shown(true);
-    });
-  }, [scrollYProgress]);
+  // CTA mobile: mesmo mecanismo do bloco 05, keypoints explícitos
+  const ctaMobileOpacity = useTransform(scrollYProgress, [0, 0.76, 0.83, 1.0], [0, 0, 1, 1]);
+  const ctaMobileY       = useTransform(scrollYProgress, [0, 0.76, 0.83, 1.0], [22, 22, 0, 0]);
 
   // CTA desktop: mesmo mecanismo do bloco 05, keypoints explícitos
   const ctaOpacity = useTransform(scrollYProgress, [0, 0.89, 0.97, 1.0], [0, 0, 1, 1]);
@@ -189,8 +185,8 @@ export default function ProcessSection() {
 
             </div>
 
-            {/* CTA mobile — aparece junto com bloco 05 via latch */}
-            <div className={`block md:hidden mt-16 transition-all duration-700 ease-out ${block5Shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[22px] pointer-events-none"}`}>
+            {/* CTA mobile — mesmo mecanismo do bloco 05 */}
+            <motion.div style={{ opacity: ctaMobileOpacity, y: ctaMobileY }} className="block md:hidden mt-16">
               <CTAButton
                 href="https://wa.me/5571991011008"
                 target="_blank"
@@ -198,7 +194,7 @@ export default function ProcessSection() {
                 label="Quero Tirar Minha Habilitação"
                 size="sm"
               />
-            </div>
+            </motion.div>
 
             {/* CTA desktop — mesmo comportamento do bloco 05 */}
             <motion.div style={{ opacity: ctaOpacity, y: ctaY }} className="hidden md:flex items-center gap-10">
