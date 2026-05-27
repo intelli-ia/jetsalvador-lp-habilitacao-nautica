@@ -105,16 +105,16 @@ export default function ProcessSection() {
               priority
             />
           </motion.div>
-          {/* Mobile: sem zoom */}
-          <div className="absolute inset-0 md:hidden">
+          {/* Mobile: com zoom igual ao desktop */}
+          <motion.div style={{ scale: bgScale }} className="absolute inset-0 md:hidden">
             <Image
               src="/222222222222222222.webp"
               alt="Casal se divertindo no jet ski"
               fill
-              className="object-cover object-center"
+              className="object-cover object-[30%_70%]"
               priority
             />
-          </div>
+          </motion.div>
           {/* Overlay mobile para legibilidade */}
           <div className="absolute inset-0 bg-black/45 md:bg-transparent" />
         </div>
@@ -134,7 +134,7 @@ export default function ProcessSection() {
                 <h2 className="font-title text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
                   Veja como é simples conquistar
                   <br />
-                  o seu passaporte para o mar
+                  o seu passaporte para o mar:
                 </h2>
               </motion.div>
 
@@ -143,19 +143,19 @@ export default function ProcessSection() {
                 <motion.div
                   key={step.number}
                   style={{ opacity: stepAnims[i].opacity, y: stepAnims[i].y }}
-                  className="absolute inset-0 flex items-center gap-6 md:gap-10"
+                  className="absolute inset-0 flex flex-col md:flex-row items-start md:items-center gap-0 md:gap-10"
                 >
                   <span
                     aria-hidden
-                    className="flex-shrink-0 font-title font-bold leading-none text-white/[0.08] text-[110px] md:text-[185px] select-none pointer-events-none"
+                    className="flex-shrink-0 font-title font-bold leading-none text-white/[0.08] text-[70px] md:text-[185px] select-none pointer-events-none"
                   >
                     {step.number}
                   </span>
-                  <div>
+                  <div className="w-full">
                     <h3 className="font-title font-bold text-white text-[19px] md:text-[33px] leading-snug mb-2 whitespace-pre-line">
                       {step.title}
                     </h3>
-                    <p className="text-white/60 text-[15px] md:text-[21px] leading-relaxed max-w-xs md:max-w-md">
+                    <p className="text-white/60 text-[15px] md:text-[21px] leading-relaxed md:max-w-md">
                       {step.body}
                     </p>
                   </div>
@@ -165,19 +165,19 @@ export default function ProcessSection() {
               {/* Step 05 na mesma posição */}
               <motion.div
                 style={{ opacity: s4Opacity, y: s4Y }}
-                className="absolute inset-0 flex items-center gap-6 md:gap-10"
+                className="absolute inset-0 flex flex-col md:flex-row items-start md:items-center gap-0 md:gap-10"
               >
                 <span
                   aria-hidden
-                  className="flex-shrink-0 font-title font-bold leading-none text-white/[0.08] text-[110px] md:text-[185px] select-none pointer-events-none"
+                  className="flex-shrink-0 font-title font-bold leading-none text-white/[0.08] text-[70px] md:text-[185px] select-none pointer-events-none"
                 >
                   {steps[4].number}
                 </span>
-                <div>
+                <div className="w-full">
                   <h3 className="font-title font-bold text-white text-[19px] md:text-[33px] leading-snug mb-2 whitespace-pre-line">
                     {steps[4].title}
                   </h3>
-                  <p className="text-white/60 text-[15px] md:text-[21px] leading-relaxed max-w-xs md:max-w-md">
+                  <p className="text-white/60 text-[15px] md:text-[21px] leading-relaxed md:max-w-md">
                     {steps[4].body}
                   </p>
                 </div>
