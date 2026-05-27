@@ -7,23 +7,28 @@ import { CTAButton } from "@/components/ui/CTAButton";
 const steps = [
   {
     number: "01",
-    title: "Envie seus documentos pelo WhatsApp",
-    body: "Você envia seus documentos básicos pelo WhatsApp e nós cuidamos de toda a papelada, taxas e agendamentos junto à Marinha. Zero estresse.",
+    title: "Entre em contato pelo nosso WhatsApp",
+    body: "Atendemos 24h por dia para te guiar sobre todas as etapas iniciais e darmos entrada na sua habilitação.",
   },
   {
     number: "02",
-    title: "Aulas práticas na Baía de Todos os Santos",
-    body: "Aulas práticas com instrutores credenciados e suporte teórico completo para garantir sua aprovação.",
+    title: "Acesse as aulas teóricas sem sair de casa",
+    body: "Assista as aulas na modalidade online com professores oficiais da Marinha do Brasil do conforto da sua casa.",
   },
   {
     number: "03",
     title: "Chegue na prova preparado e confiante",
-    body: "Com nosso método e 15 anos de experiência, você chega no dia da prova da Marinha totalmente pronto.",
+    body: "Com nosso método de alta aprovação, você faz a sua prova com a tranquilidade que um navegador deve ter.",
   },
   {
     number: "04",
-    title: "Documento emitido. Você está 100% legalizado!",
-    body: "Habilitação em mãos. Agora a única dificuldade será escolher o roteiro do fim de semana.",
+    title: "Faça suas aulas práticas com Barretão",
+    body: "Aprenda a navegar com quem entende e carrega o título de um dos melhores do Brasil.",
+  },
+  {
+    number: "05",
+    title: "Documento emitido, você agora é um navegador moralizado!",
+    body: "Com sua habilitação em mãos, coloque a sua embarcação na água e desfrute das maravilhas do mundo náutico.",
   },
 ];
 

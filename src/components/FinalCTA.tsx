@@ -60,7 +60,7 @@ export function FinalCTASection() {
             className="text-white/40 text-sm flex items-center justify-center gap-2"
           >
             <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-            Respondemos em até 5 minutos
+            Atendimento 24h no WhatsApp
           </motion.p>
 
         </div>

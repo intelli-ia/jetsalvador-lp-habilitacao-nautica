@@ -7,7 +7,7 @@ import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 
 export default function HeroSection() {
   return (
-    <section id="hero" className="relative w-full min-h-screen flex items-start md:items-center">
+    <section id="hero" className="relative w-full min-h-[108vh] flex items-start md:items-center rounded-b-[5.5rem] overflow-hidden shadow-[0_10px_24px_-4px_rgba(0,0,0,0.8)] z-10">
 
       {/* Background */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
@@ -27,16 +27,20 @@ export default function HeroSection() {
       <div className="container mx-auto px-6 md:px-16 pt-16 pb-16 md:pt-28 md:pb-20 md:pl-24 lg:pl-32">
         <div className="max-w-3xl">
 
-          {/* Badge */}
+          {/* Logo */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="inline-flex items-center gap-2.5 mb-3 md:mb-8"
+            className="mb-5 md:mb-8"
           >
-            <span className="text-[#00B8D9] text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em]">
-              Credenciado pela Marinha do Brasil
-            </span>
+            <Image
+              src="/jetsalvador_logo.jpeg"
+              alt="Logo Jet Salvador"
+              width={56}
+              height={56}
+              className="rounded-full border-2 border-white/20 shadow-lg"
+            />
           </motion.div>
 
           {/* Headline */}

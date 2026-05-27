@@ -13,11 +13,13 @@ export function TestimonialsColumn(props: {
   className?: string;
   testimonials: Testimonial[];
   duration?: number;
+  reverse?: boolean;
 }) {
   return (
     <div className={props.className}>
       <motion.div
-        animate={{ translateY: "-50%" }}
+        initial={{ translateY: props.reverse ? "-50%" : "0%" }}
+        animate={{ translateY: props.reverse ? "0%" : "-50%" }}
         transition={{
           duration: props.duration || 15,
           repeat: Infinity,
