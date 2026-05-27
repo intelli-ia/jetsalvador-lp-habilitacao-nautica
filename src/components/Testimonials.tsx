@@ -6,23 +6,68 @@ export default function SocialProofSection() {
   const testimonials = [
     {
       id: 1,
-      quote: "Experiência impecável desde o primeiro contato. A habilitação foi conquistada com segurança e o suporte foi excepcional.",
-      author: "Marina L.",
-      role: "Habilitação Arrais Amador",
+      quote: "Galera muito atenciosa! Atenção 100% com o aluno, gostei bastante.",
+      author: "Janderson Santana",
       rating: 5
     },
     {
       id: 2,
-      quote: "O passeio de jet ski superou todas as expectativas. Roteiro exclusivo e acompanhamento profissional de altíssimo nível.",
-      author: "Carlos M.",
-      role: "Experiência Jet Ski",
+      quote: "Indico todos vocês, melhor escola náutica.",
+      author: "Pablo Cardoso",
       rating: 5
     },
     {
       id: 3,
-      quote: "Documentação náutica resolvida sem complicações. Processo ágil e transparente, exatamente como prometido.",
-      author: "Patricia S.",
-      role: "Consultoria Náutica",
+      quote: "Atendimento extraordinário.",
+      author: "Talysson Felipe",
+      rating: 5
+    },
+    {
+      id: 4,
+      quote: "Aula fantástica com o Instrutor de Motoaquática Barretão!!",
+      author: "Luis Fernando",
+      rating: 5
+    },
+    {
+      id: 5,
+      quote: "O curso é sensacional. Barretão ama o que faz e só libera o aluno após o processo de aprendizagem ser concluído.",
+      author: "Alex Silvestre",
+      rating: 5
+    },
+    {
+      id: 6,
+      quote: "Com certeza a melhor que temos em Salvador e região!!",
+      author: "Esdras Pimentel",
+      rating: 5
+    },
+    {
+      id: 7,
+      quote: "Super satisfeita com a aula! Sou iniciante, fui recebida por Adriele, muito solicita nos cadastros e agendamentos.",
+      author: "Rafaela Leal",
+      rating: 5
+    },
+    {
+      id: 8,
+      quote: "Nunca tinha pilotado um jet e simplesmente saí da aula com Barretão com muita confiança. Muito atencioso e dedicado! Top dos tops.",
+      author: "Luiza Calasans",
+      rating: 5
+    },
+    {
+      id: 9,
+      quote: "Experiência incrível e super recomendo, eu amei e foi super aproveitado.",
+      author: "Thiago Souza Fonseca",
+      rating: 5
+    },
+    {
+      id: 10,
+      quote: "Excelentes! Super recomendo!",
+      author: "Fernanda Santana",
+      rating: 5
+    },
+    {
+      id: 11,
+      quote: "Experiência incrível, super indico. Atendimento de excelência.",
+      author: "Jaime Bonfim",
       rating: 5
     }
   ];
@@ -117,7 +162,7 @@ export default function SocialProofSection() {
                         {testimonial.author}
                       </p>
                       <p className="text-[#00B8D9] text-sm font-medium">
-                        {testimonial.role}
+                        Google Reviews
                       </p>
                     </div>
                   </div>

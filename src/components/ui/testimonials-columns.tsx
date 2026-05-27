@@ -5,8 +5,6 @@ import { motion } from "framer-motion";
 type Testimonial = {
   quote: string;
   author: string;
-  tag: string;
-  photo: string;
 };
 
 export function TestimonialsColumn(props: {
@@ -30,7 +28,7 @@ export function TestimonialsColumn(props: {
       >
         {[...new Array(2)].map((_, index) => (
           <React.Fragment key={index}>
-            {props.testimonials.map(({ quote, author, tag, photo }, i) => (
+            {props.testimonials.map(({ quote, author }, i) => (
               <div
                 key={i}
                 className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 max-w-xs w-full"
@@ -44,17 +42,10 @@ export function TestimonialsColumn(props: {
                 </div>
                 <p className="text-[#4B4B4B] text-sm leading-relaxed mb-5">"{quote}"</p>
                 <div className="flex items-center gap-2.5">
-                  <img
-                    src={photo}
-                    alt={author}
-                    width={36}
-                    height={36}
-                    className="w-9 h-9 rounded-full object-cover flex-shrink-0"
-                  />
-                  <div>
-                    <p className="font-semibold text-[#1C1C1C] text-sm leading-tight">{author}</p>
-                    <p className="text-[#00B8D9] text-xs font-medium">{tag}</p>
+                  <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#00B8D9]/20 to-[#00B8D9]/10 flex items-center justify-center flex-shrink-0">
+                    <span className="text-[#00B8D9] font-bold text-sm">{author.charAt(0)}</span>
                   </div>
+                  <p className="font-semibold text-[#1C1C1C] text-sm leading-tight">{author}</p>
                 </div>
               </div>
             ))}

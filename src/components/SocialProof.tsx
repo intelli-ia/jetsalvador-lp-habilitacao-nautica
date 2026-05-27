@@ -6,46 +6,54 @@ import { TestimonialsColumn } from "@/components/ui/testimonials-columns";
 
 const testimonials = [
   {
-    quote: "Nunca imaginei que seria tão fácil! Em poucas semanas já estava aprovada na prova da Marinha. O Barretão cuida de tudo, a gente só precisa aparecer.",
-    author: "Fernanda R.",
-    tag: "Habilitação Motonauta",
-    photo: "https://randomuser.me/api/portraits/women/44.jpg",
+    quote: "Galera muito atenciosa! Atenção 100% com o aluno, gostei bastante.",
+    author: "Janderson Santana",
   },
   {
-    quote: "Tirei minha habilitação sem dor de cabeça nenhuma. Mandei os documentos pelo WhatsApp e eles resolveram toda a burocracia. Nota 10!",
-    author: "Thiago M.",
-    tag: "Habilitação Arrais",
-    photo: "https://randomuser.me/api/portraits/men/32.jpg",
+    quote: "Indico todos vocês, melhor escola náutica.",
+    author: "Pablo Cardoso",
   },
   {
-    quote: "Achei que navegar era coisa difícil, mas o método de ensino deles é incrível. Me senti seguro desde a primeira aula prática na Baía.",
-    author: "Carlos E.",
-    tag: "Habilitação Motonauta",
-    photo: "https://randomuser.me/api/portraits/men/15.jpg",
+    quote: "Atendimento extraordinário.",
+    author: "Talysson Felipe",
   },
   {
-    quote: "Melhor investimento que fiz! Agora posso alugar um jet ski em qualquer lugar sem depender de ninguém. Liberdade total!",
-    author: "Patrícia S.",
-    tag: "Habilitação Arrais",
-    photo: "https://randomuser.me/api/portraits/women/21.jpg",
+    quote: "Aula fantástica com o Instrutor de Motoaquática Barretão!!",
+    author: "Luis Fernando",
   },
   {
-    quote: "Profissionalismo do início ao fim. A equipe da Jet Salvador sabe o que faz. Fui aprovada na primeira tentativa!",
-    author: "Mariana L.",
-    tag: "Habilitação Motonauta",
-    photo: "https://randomuser.me/api/portraits/women/67.jpg",
+    quote: "O curso é sensacional. Barretão ama o que faz e só libera o aluno após o processo de aprendizagem ser concluído.",
+    author: "Alex Silvestre",
   },
   {
-    quote: "Recomendo demais. Zero burocracia para o aluno, zero surpresas no preço. Valeu cada centavo do investimento.",
-    author: "Rafael C.",
-    tag: "Habilitação Arrais",
-    photo: "https://randomuser.me/api/portraits/men/58.jpg",
+    quote: "Com certeza a melhor que temos em Salvador e região!!",
+    author: "Esdras Pimentel",
+  },
+  {
+    quote: "Super satisfeita com a aula! Sou iniciante, fui recebida por Adriele, muito solicita nos cadastros e agendamentos.",
+    author: "Rafaela Leal",
+  },
+  {
+    quote: "Nunca tinha pilotado um jet e simplesmente saí da aula com Barretão com muita confiança. Muito atencioso e dedicado! Top dos tops.",
+    author: "Luiza Calasans",
+  },
+  {
+    quote: "Experiência incrível e super recomendo, eu amei e foi super aproveitado.",
+    author: "Thiago Souza Fonseca",
+  },
+  {
+    quote: "Excelentes! Super recomendo!",
+    author: "Fernanda Santana",
+  },
+  {
+    quote: "Experiência incrível, super indico. Atendimento de excelência.",
+    author: "Jaime Bonfim",
   },
 ];
 
-const firstColumn = testimonials.slice(0, 2);
-const secondColumn = testimonials.slice(2, 4);
-const thirdColumn = testimonials.slice(4, 6);
+const firstColumn = testimonials.slice(0, 4);
+const secondColumn = testimonials.slice(4, 8);
+const thirdColumn = testimonials.slice(8, 11);
 
 export default function TestimonialsSection() {
   return (
@@ -78,9 +86,9 @@ export default function TestimonialsSection() {
           viewport={{ once: true }}
           className="flex justify-center gap-5 [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)] max-h-[480px] md:max-h-[600px] overflow-hidden mb-12 md:mb-16"
         >
-          <TestimonialsColumn testimonials={firstColumn} duration={14} />
-          <TestimonialsColumn testimonials={secondColumn} className="hidden md:block" duration={16} reverse />
-          <TestimonialsColumn testimonials={thirdColumn} className="hidden lg:block" duration={14} />
+          <TestimonialsColumn testimonials={firstColumn} duration={22} />
+          <TestimonialsColumn testimonials={secondColumn} className="hidden md:block" duration={26} reverse />
+          <TestimonialsColumn testimonials={thirdColumn} className="hidden lg:block" duration={22} />
         </motion.div>
 
         {/* Tagline + CTA */}
