@@ -1,102 +1,87 @@
 "use client";
 
-import { useEffect } from "react";
-import { motion, stagger, useAnimate } from "motion/react";
+import { motion } from "motion/react";
 import { CTAButton } from "@/components/ui/CTAButton";
-import Floating, { FloatingElement } from "@/components/ui/parallax-floating";
 
-const galleryImages = [
-  "/gallery-01.webp",
-  "/gallery-02.webp",
-  "/gallery-03.webp",
-  "/gallery-04.webp",
-  "/gallery-05.webp",
-  "/gallery-06.webp",
-  "/gallery-07.webp",
-  "/gallery-08.webp",
-  "/gallery-09.webp",
-  "/gallery-10.webp",
-  "/gallery-11.webp",
-  "/gallery-12.webp",
+const images = [
+  "/cta/gallery-01.webp", "/cta/gallery-02.webp", "/cta/gallery-03.webp",
+  "/cta/gallery-04.webp", "/cta/gallery-05.webp", "/cta/gallery-06.webp",
+  "/cta/gallery-07.webp", "/cta/gallery-08.webp", "/cta/gallery-09.webp",
+  "/cta/gallery-10.webp", "/cta/gallery-11.webp", "/cta/gallery-12.webp",
 ];
 
-export function FinalCTASection() {
-  const [scope, animate] = useAnimate();
+function col(start: number, n = 7): string[] {
+  return Array.from({ length: n }, (_, i) => images[(start + i) % images.length]);
+}
 
-  useEffect(() => {
-    animate("img", { opacity: [0, 1] }, { duration: 0.5, delay: stagger(0.12) });
-  }, []);
-
+function ImageColumn({ srcs, offsetY = 0 }: { srcs: string[]; offsetY?: number }) {
   return (
-    <section
-      ref={scope}
-      className="relative w-full py-16 md:py-36 bg-[#0A1628] overflow-hidden"
-    >
-      {/* Floating background images */}
-      <Floating sensitivity={-1} className="overflow-hidden hidden md:block">
-        <FloatingElement depth={0.5} className="top-[6%] left-[5%]">
-          <motion.img initial={{ opacity: 0 }} src={galleryImages[0]}
-            className="w-20 h-20 md:w-28 md:h-28 object-cover rounded-xl hover:scale-105 duration-200 cursor-pointer transition-transform" />
-        </FloatingElement>
-        <FloatingElement depth={1} className="top-[4%] left-[25%]">
-          <motion.img initial={{ opacity: 0 }} src={galleryImages[1]}
-            className="w-24 h-24 md:w-32 md:h-32 object-cover rounded-xl hover:scale-105 duration-200 cursor-pointer transition-transform" />
-        </FloatingElement>
+    <div className="flex flex-col gap-2 flex-shrink-0" style={{ paddingTop: offsetY }}>
+      {srcs.map((src, i) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={i}
+          src={src}
+          alt=""
+          className="w-[155px] h-[100px] object-cover rounded-xl flex-shrink-0"
+          loading="lazy"
+        />
+      ))}
+    </div>
+  );
+}
 
-        {/* Top right — espelho do topo esquerdo */}
-        <FloatingElement depth={1} className="top-[4%] left-[72%]">
-          <motion.img initial={{ opacity: 0 }} src={galleryImages[3]}
-            className="w-24 h-24 md:w-32 md:h-32 object-cover rounded-xl hover:scale-105 duration-200 cursor-pointer transition-transform" />
-        </FloatingElement>
-        <FloatingElement depth={0.5} className="top-[6%] left-[88%]">
-          <motion.img initial={{ opacity: 0 }} src={galleryImages[4]}
-            className="w-20 h-20 md:w-28 md:h-28 object-cover rounded-xl hover:scale-105 duration-200 cursor-pointer transition-transform" />
-        </FloatingElement>
+export function FinalCTASection() {
+  return (
+    <section className="relative w-full bg-[#0A1628] overflow-hidden">
 
-        {/* Middle — esquerdo e direito */}
-        <FloatingElement depth={1} className="top-[38%] left-[8%]">
-          <motion.img initial={{ opacity: 0 }} src={galleryImages[5]}
-            className="w-24 h-24 md:w-32 md:h-32 object-cover rounded-xl hover:scale-105 duration-200 cursor-pointer transition-transform" />
-        </FloatingElement>
-        <FloatingElement depth={1} className="top-[38%] left-[88%]">
-          <motion.img initial={{ opacity: 0 }} src={galleryImages[6]}
-            className="w-24 h-24 md:w-32 md:h-32 object-cover rounded-xl hover:scale-105 duration-200 cursor-pointer transition-transform" />
-        </FloatingElement>
+      {/* ── Overlay escuro sobre o mosaico ── */}
+      <div className="hidden xl:block absolute inset-0 bg-black/50 z-[5] pointer-events-none" />
 
-        {/* Bottom left */}
+      {/* ── Left image columns (xl+) — 3 colunas ── */}
+      <div className="hidden xl:flex gap-2 p-2 absolute left-0 top-0 bottom-0">
+        <ImageColumn srcs={col(0)} offsetY={0} />
+        <ImageColumn srcs={col(3)} offsetY={55} />
+        <ImageColumn srcs={col(6)} offsetY={25} />
+      </div>
 
-        <FloatingElement depth={1.5} className="top-[68%] left-[22%]">
-          <motion.img initial={{ opacity: 0 }} src={galleryImages[8]}
-            className="w-28 h-36 md:w-36 md:h-48 object-cover rounded-xl hover:scale-105 duration-200 cursor-pointer transition-transform" />
-        </FloatingElement>
+      {/* ── Right image columns (xl+) — 3 colunas ── */}
+      <div className="hidden xl:flex gap-2 p-2 absolute right-0 top-0 bottom-0">
+        <ImageColumn srcs={col(9)} offsetY={25} />
+        <ImageColumn srcs={col(0)} offsetY={55} />
+        <ImageColumn srcs={col(3)} offsetY={0} />
+      </div>
 
-        {/* Bottom right — espelho do bottom esquerdo */}
-        <FloatingElement depth={1.5} className="top-[68%] left-[72%]">
-          <motion.img initial={{ opacity: 0 }} src={galleryImages[9]}
-            className="w-28 h-36 md:w-36 md:h-48 object-cover rounded-xl hover:scale-105 duration-200 cursor-pointer transition-transform" />
-        </FloatingElement>
-
-      </Floating>
-
-      {/* Foreground content */}
-      <div className="relative z-10 container mx-auto px-6 md:px-16">
-        <div className="max-w-3xl mx-auto text-center">
-
+      {/* ── Center copy ── */}
+      <div className="relative z-10 flex items-center justify-center py-20 px-6 xl:px-[160px]" style={{ minHeight: 700 }}>
+        {/* Glass rectangle — wide */}
+        <div className="relative z-20 max-w-5xl w-full rounded-3xl px-12 py-8"
+          style={{
+            background: "rgba(255, 255, 255, 0.04)",
+            backdropFilter: "blur(12px)",
+            WebkitBackdropFilter: "blur(12px)",
+            border: "1px solid rgba(255, 255, 255, 0.08)",
+          }}
+        >
+          {/* Copy — constrained width, centered inside the glass */}
+          <div className="max-w-2xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="mb-8 md:mb-10"
+            className="mb-8"
           >
             <span className="inline-block text-[#00B8D9] font-semibold text-sm uppercase tracking-widest mb-4">
               Sua jornada começa agora
             </span>
-            <h2 className="font-title text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-5 md:mb-6">
-              Tire sua habilitação náutica com quem mais entende do assunto.
+            <h2 className="font-title text-3xl md:text-5xl font-bold text-white leading-tight mb-5">
+              Tire sua habilitação náutica com quem mais entende{"\u00A0"}do{"\u00A0"}assunto.
             </h2>
-            <p className="text-white/60 text-lg md:text-xl font-light leading-relaxed">
-              Mais de 500 alunos formados, 95% de aprovação nos exames oficiais e 15 anos de experiência na Baía de Todos os Santos. Sua habilitação está em boas mãos.
+            <p className="text-white/60 text-lg font-light leading-relaxed">
+              Mais de 500 alunos formados, 95% de aprovação nos exames oficiais
+              e 15 anos de experiência na Baía de Todos os Santos. Sua
+              habilitação está em boas mãos.
             </p>
           </motion.div>
 
@@ -105,7 +90,7 @@ export function FinalCTASection() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
             viewport={{ once: true }}
-            className="flex justify-center items-center mb-6 md:mb-8"
+            className="flex justify-center items-center mb-6"
           >
             <CTAButton
               href="https://wa.me/5571991011008"
@@ -125,8 +110,8 @@ export function FinalCTASection() {
             <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
             Atendimento 24h no WhatsApp
           </motion.p>
-
-        </div>
+          </div>{/* end copy */}
+        </div>{/* end glass */}
       </div>
     </section>
   );
