@@ -7,7 +7,7 @@ export default function DesireSection() {
   return (
     <section className="relative w-full min-h-screen bg-[#1C1C1C] flex items-center">
       <div className="container mx-auto px-6 md:px-16">
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="max-w-5xl mx-auto text-center">
 
           <motion.span
             initial={{ opacity: 0, y: 20 }}
@@ -24,9 +24,11 @@ export default function DesireSection() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="font-title text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-5 md:mb-6"
+            className="font-title text-3xl md:text-5xl lg:text-5xl font-bold text-white leading-tight mb-5 md:mb-6"
           >
-            O mundo náutico é mais acessível do que você imagina
+            O mundo náutico é mais acessível
+            <br />
+            do que você imagina
           </motion.h2>
 
           <motion.p

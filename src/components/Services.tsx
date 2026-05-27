@@ -1,7 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { CTAButton } from "@/components/ui/CTAButton";
 
 const steps = [
@@ -32,10 +33,157 @@ const steps = [
   },
 ];
 
-export default function ProcessSection() {
+// ─── Desktop: scroll-jacked sticky section ───────────────────────────────────
+
+function DesktopProcess() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
+
+  // H1: entra, segura, some — steps só aparecem DEPOIS que o H1 acabou (0.20)
+  const headerOpacity = useTransform(scrollYProgress, [0, 0.05, 0.13, 0.20], [0, 1, 1, 0]);
+  const headerY      = useTransform(scrollYProgress, [0, 0.05, 0.13, 0.20], [30, 0, 0, -14]);
+
+  // Steps: cada um ocupa a mesma posição do H1, aparecendo sequencialmente
+  // [entrar-início, entrar-fim, sair-início, sair-fim]
+  // Cada crossfade tem ~4% de overlap. Bloco 05 fica totalmente visível em 0.95,
+  // deixando os últimos 5% (≈32vh) como "pausa" antes de sair da seção.
+  const s0Opacity = useTransform(scrollYProgress, [0.20, 0.28, 0.35, 0.43], [0, 1, 1, 0]);
+  const s0Y       = useTransform(scrollYProgress, [0.20, 0.28, 0.35, 0.43], [22, 0, 0, -14]);
+
+  const s1Opacity = useTransform(scrollYProgress, [0.39, 0.47, 0.54, 0.62], [0, 1, 1, 0]);
+  const s1Y       = useTransform(scrollYProgress, [0.39, 0.47, 0.54, 0.62], [22, 0, 0, -14]);
+
+  const s2Opacity = useTransform(scrollYProgress, [0.58, 0.66, 0.73, 0.81], [0, 1, 1, 0]);
+  const s2Y       = useTransform(scrollYProgress, [0.58, 0.66, 0.73, 0.81], [22, 0, 0, -14]);
+
+  const s3Opacity = useTransform(scrollYProgress, [0.77, 0.85, 0.89, 0.95], [0, 1, 1, 0]);
+  const s3Y       = useTransform(scrollYProgress, [0.77, 0.85, 0.89, 0.95], [22, 0, 0, -14]);
+
+  // Step 05 + CTA: totalmente visível em 0.95 → trava até 1.0 antes de sair da seção
+  const s4Opacity = useTransform(scrollYProgress, [0.89, 0.95], [0, 1]);
+  const s4Y       = useTransform(scrollYProgress, [0.89, 0.95], [22, 0]);
+
+  const stepAnims = [
+    { opacity: s0Opacity, y: s0Y },
+    { opacity: s1Opacity, y: s1Y },
+    { opacity: s2Opacity, y: s2Y },
+    { opacity: s3Opacity, y: s3Y },
+  ];
+
   return (
-    <section id="processo" className="relative w-full min-h-screen md:min-h-[120vh] flex items-start overflow-hidden">
-      {/* Background image */}
+    <section
+      ref={sectionRef}
+      id="processo"
+      className="relative hidden md:block"
+      style={{ height: "650vh" }}
+    >
+      {/* Sticky viewport container */}
+      <div className="sticky top-0 h-screen flex items-center overflow-hidden">
+
+        {/* Background image — locked in place */}
+        <div className="absolute inset-0 -z-10">
+          <Image
+            src="/222222222222222222.webp"
+            alt="Casal se divertindo no jet ski"
+            fill
+            className="object-cover object-center"
+            priority
+          />
+        </div>
+
+        {/* Content panel — right-aligned */}
+        <div className="container mx-auto px-16 flex justify-end">
+          <div className="w-full max-w-[560px] -mt-40">
+
+            {/* Container compartilhado: H1 define a altura, steps ficam absolute em cima */}
+            <div className="relative mb-6 overflow-hidden">
+
+              {/* H1 — no fluxo normal, estabelece a altura do container */}
+              <motion.div style={{ opacity: headerOpacity, y: headerY }}>
+                <span className="inline-block text-white/60 font-semibold text-sm uppercase tracking-widest mb-2">
+                  Passo a passo
+                </span>
+                <h2 className="font-title text-4xl lg:text-5xl font-bold text-white leading-tight">
+                  Veja como é simples conquistar o seu passaporte para o mar
+                </h2>
+              </motion.div>
+
+              {/* Steps 01–04 na mesma posição do H1 */}
+              {steps.slice(0, 4).map((step, i) => (
+                <motion.div
+                  key={step.number}
+                  style={{ opacity: stepAnims[i].opacity, y: stepAnims[i].y }}
+                  className="absolute inset-0 flex items-start"
+                >
+                  <span
+                    aria-hidden
+                    className="absolute top-0 -left-2 font-title font-bold leading-none text-white/[0.08] text-[170px] select-none pointer-events-none"
+                  >
+                    {step.number}
+                  </span>
+                  <div className="relative z-10">
+                    <h3 className="font-title font-bold text-white text-[24px] leading-snug mb-2">
+                      {step.title}
+                    </h3>
+                    <p className="text-white/60 text-[17px] leading-relaxed max-w-xs">
+                      {step.body}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+
+              {/* Step 05 na mesma posição */}
+              <motion.div
+                style={{ opacity: s4Opacity, y: s4Y }}
+                className="absolute inset-0 flex items-start"
+              >
+                <span
+                  aria-hidden
+                  className="absolute top-0 -left-2 font-title font-bold leading-none text-white/[0.08] text-[170px] select-none pointer-events-none"
+                >
+                  {steps[4].number}
+                </span>
+                <div className="relative z-10">
+                  <h3 className="font-title font-bold text-white text-[24px] leading-snug mb-2">
+                    {steps[4].title}
+                  </h3>
+                  <p className="text-white/60 text-[17px] leading-relaxed max-w-xs">
+                    {steps[4].body}
+                  </p>
+                </div>
+              </motion.div>
+
+            </div>
+
+            {/* CTA — mesmo efeito do bloco 05 */}
+            <motion.div style={{ opacity: s4Opacity, y: s4Y }}>
+              <CTAButton
+                href="https://wa.me/5571991011008"
+                target="_blank"
+                rel="noopener noreferrer"
+                label="Quero Tirar Minha Habilitação"
+              />
+            </motion.div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Mobile: layout original ─────────────────────────────────────────────────
+
+function MobileProcess() {
+  return (
+    <section
+      id="processo-mobile"
+      className="relative w-full min-h-screen flex items-start overflow-hidden md:hidden"
+    >
       <div className="absolute inset-0 -z-10">
         <Image
           src="/222222222222222222.webp"
@@ -43,14 +191,12 @@ export default function ProcessSection() {
           fill
           className="object-cover object-center"
         />
-        {/* Overlay only on mobile for legibility */}
-        <div className="absolute inset-0 bg-black/50 md:bg-transparent" />
+        <div className="absolute inset-0 bg-black/50" />
       </div>
 
-      <div className="container mx-auto px-6 md:px-16 pt-24 pb-16 md:pt-36 md:pb-16 flex justify-center md:justify-end">
-        <div className="w-full md:max-w-4xl">
+      <div className="container mx-auto px-6 pt-24 pb-16 flex justify-center">
+        <div className="w-full">
 
-          {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -61,15 +207,13 @@ export default function ProcessSection() {
             <span className="inline-block text-white/60 font-semibold text-sm uppercase tracking-widest mb-2">
               Passo a passo
             </span>
-            <h2 className="font-title text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
-              Veja como é simples conquistar
-              <br className="hidden md:block" />
-              {" "}o seu passaporte para o mar
+            <h2 className="font-title text-3xl font-bold text-white leading-tight">
+              Veja como é simples conquistar{" "}
+              o seu passaporte para o mar
             </h2>
           </motion.div>
 
-          {/* Steps */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-4 mb-3">
+          <div className="grid grid-cols-1 gap-5 mb-3">
             {steps.map((step, i) => (
               <motion.div
                 key={i}
@@ -83,10 +227,10 @@ export default function ProcessSection() {
                   {step.number}
                 </span>
                 <div>
-                  <h3 className="font-title font-bold text-white text-[16px] md:text-[17px] leading-snug mb-0.5">
+                  <h3 className="font-title font-bold text-white text-[16px] leading-snug mb-0.5">
                     {step.title}
                   </h3>
-                  <p className="text-white/60 text-[14px] md:text-[15px] leading-relaxed">
+                  <p className="text-white/60 text-[14px] leading-relaxed">
                     {step.body}
                   </p>
                 </div>
@@ -94,7 +238,6 @@ export default function ProcessSection() {
             ))}
           </div>
 
-          {/* CTA */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -112,5 +255,16 @@ export default function ProcessSection() {
         </div>
       </div>
     </section>
+  );
+}
+
+// ─── Export ───────────────────────────────────────────────────────────────────
+
+export default function ProcessSection() {
+  return (
+    <>
+      <MobileProcess />
+      <DesktopProcess />
+    </>
   );
 }
