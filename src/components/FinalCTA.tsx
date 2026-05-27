@@ -1,13 +1,85 @@
 "use client";
 
-import { motion } from "framer-motion";
-import Link from "next/link";
+import { useEffect } from "react";
+import { motion, stagger, useAnimate } from "motion/react";
 import { CTAButton } from "@/components/ui/CTAButton";
+import Floating, { FloatingElement } from "@/components/ui/parallax-floating";
+
+const galleryImages = [
+  "/gallery-01.webp",
+  "/gallery-02.webp",
+  "/gallery-03.webp",
+  "/gallery-04.webp",
+  "/gallery-05.webp",
+  "/gallery-06.webp",
+  "/gallery-07.webp",
+  "/gallery-08.webp",
+  "/gallery-09.webp",
+  "/gallery-10.webp",
+  "/gallery-11.webp",
+  "/gallery-12.webp",
+];
 
 export function FinalCTASection() {
+  const [scope, animate] = useAnimate();
+
+  useEffect(() => {
+    animate("img", { opacity: [0, 1] }, { duration: 0.5, delay: stagger(0.12) });
+  }, []);
+
   return (
-    <section className="relative w-full py-16 md:py-36 bg-[#0A1628]">
-      <div className="container mx-auto px-6 md:px-16">
+    <section
+      ref={scope}
+      className="relative w-full py-16 md:py-36 bg-[#0A1628] overflow-hidden"
+    >
+      {/* Floating background images */}
+      <Floating sensitivity={-1} className="overflow-hidden hidden md:block">
+        <FloatingElement depth={0.5} className="top-[6%] left-[5%]">
+          <motion.img initial={{ opacity: 0 }} src={galleryImages[0]}
+            className="w-20 h-20 md:w-28 md:h-28 object-cover rounded-xl hover:scale-105 duration-200 cursor-pointer transition-transform" />
+        </FloatingElement>
+        <FloatingElement depth={1} className="top-[4%] left-[25%]">
+          <motion.img initial={{ opacity: 0 }} src={galleryImages[1]}
+            className="w-24 h-24 md:w-32 md:h-32 object-cover rounded-xl hover:scale-105 duration-200 cursor-pointer transition-transform" />
+        </FloatingElement>
+
+        {/* Top right — espelho do topo esquerdo */}
+        <FloatingElement depth={1} className="top-[4%] left-[72%]">
+          <motion.img initial={{ opacity: 0 }} src={galleryImages[3]}
+            className="w-24 h-24 md:w-32 md:h-32 object-cover rounded-xl hover:scale-105 duration-200 cursor-pointer transition-transform" />
+        </FloatingElement>
+        <FloatingElement depth={0.5} className="top-[6%] left-[88%]">
+          <motion.img initial={{ opacity: 0 }} src={galleryImages[4]}
+            className="w-20 h-20 md:w-28 md:h-28 object-cover rounded-xl hover:scale-105 duration-200 cursor-pointer transition-transform" />
+        </FloatingElement>
+
+        {/* Middle — esquerdo e direito */}
+        <FloatingElement depth={1} className="top-[38%] left-[8%]">
+          <motion.img initial={{ opacity: 0 }} src={galleryImages[5]}
+            className="w-24 h-24 md:w-32 md:h-32 object-cover rounded-xl hover:scale-105 duration-200 cursor-pointer transition-transform" />
+        </FloatingElement>
+        <FloatingElement depth={1} className="top-[38%] left-[88%]">
+          <motion.img initial={{ opacity: 0 }} src={galleryImages[6]}
+            className="w-24 h-24 md:w-32 md:h-32 object-cover rounded-xl hover:scale-105 duration-200 cursor-pointer transition-transform" />
+        </FloatingElement>
+
+        {/* Bottom left */}
+
+        <FloatingElement depth={1.5} className="top-[68%] left-[22%]">
+          <motion.img initial={{ opacity: 0 }} src={galleryImages[8]}
+            className="w-28 h-36 md:w-36 md:h-48 object-cover rounded-xl hover:scale-105 duration-200 cursor-pointer transition-transform" />
+        </FloatingElement>
+
+        {/* Bottom right — espelho do bottom esquerdo */}
+        <FloatingElement depth={1.5} className="top-[68%] left-[72%]">
+          <motion.img initial={{ opacity: 0 }} src={galleryImages[9]}
+            className="w-28 h-36 md:w-36 md:h-48 object-cover rounded-xl hover:scale-105 duration-200 cursor-pointer transition-transform" />
+        </FloatingElement>
+
+      </Floating>
+
+      {/* Foreground content */}
+      <div className="relative z-10 container mx-auto px-6 md:px-16">
         <div className="max-w-3xl mx-auto text-center">
 
           <motion.div
@@ -33,7 +105,7 @@ export function FinalCTASection() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
             viewport={{ once: true }}
-            className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center mb-6 md:mb-8"
+            className="flex justify-center items-center mb-6 md:mb-8"
           >
             <CTAButton
               href="https://wa.me/5571991011008"
@@ -41,15 +113,6 @@ export function FinalCTASection() {
               rel="noopener noreferrer"
               label="Quero Tirar Minha Habilitação"
             />
-            <Link
-              href="tel:+5571991011008"
-              className="inline-flex items-center gap-2 text-white/60 hover:text-white font-medium px-6 py-4 border border-white/15 hover:border-[#00B8D9]/40 rounded-full transition-all duration-300 text-sm md:text-base"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-              (71) 99101-1008
-            </Link>
           </motion.div>
 
           <motion.p

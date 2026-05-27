@@ -5,9 +5,23 @@ import { CTAButton } from "@/components/ui/CTAButton";
 
 export default function DesireSection() {
   return (
-    <section className="relative w-full min-h-screen bg-[#1C1C1C] flex items-center">
-      <div className="container mx-auto px-6 md:px-16">
-        <div className="max-w-5xl mx-auto text-center">
+    <section className="relative w-full bg-[#1C1C1C] overflow-hidden flex flex-col md:flex-row md:items-stretch md:min-h-screen">
+
+      {/* Vídeo — topo no mobile (quadrado), coluna esquerda no desktop */}
+      <div className="w-full aspect-square md:aspect-auto md:w-[38%] md:flex-shrink-0 relative">
+        <video
+          src="/gallery-video.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+      </div>
+
+      {/* Conteúdo — abaixo no mobile, coluna direita no desktop */}
+      <div className="flex-1 flex items-center py-12 md:py-0">
+        <div className="w-full px-6 md:pl-24 md:pr-16 max-w-2xl">
 
           <motion.span
             initial={{ opacity: 0, y: 20 }}
@@ -24,7 +38,7 @@ export default function DesireSection() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="font-title text-3xl md:text-5xl lg:text-5xl font-bold text-white leading-tight mb-5 md:mb-6"
+            className="font-title text-3xl md:text-5xl font-bold text-white leading-tight mb-5 md:mb-6"
           >
             O mundo náutico é mais acessível
             <br />
@@ -58,6 +72,7 @@ export default function DesireSection() {
 
         </div>
       </div>
+
     </section>
   );
 }
