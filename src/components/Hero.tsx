@@ -12,7 +12,7 @@ export default function HeroSection() {
       {/* Background */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <Image
-          src="/upscalemedia-transformed (1) copiar.jpg"
+          src="/hero.webp"
           alt="Moto aquática na Baía de Todos os Santos"
           fill
           priority

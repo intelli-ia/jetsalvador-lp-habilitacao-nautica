@@ -38,7 +38,7 @@ export default function ProcessSection() {
       {/* Background image */}
       <div className="absolute inset-0 -z-10">
         <Image
-          src="/222222222222222222.png"
+          src="/222222222222222222.webp"
           alt="Casal se divertindo no jet ski"
           fill
           className="object-cover object-center"
