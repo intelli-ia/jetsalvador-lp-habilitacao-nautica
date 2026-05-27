@@ -24,7 +24,7 @@ export default function HeroSection() {
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-6 md:px-16 pt-4 pb-16 md:-mt-20 md:pb-20 md:pl-24 lg:pl-32">
+      <div className="container mx-auto px-6 md:px-16 pt-20 pb-16 md:-mt-20 md:pt-0 md:pb-20 md:pl-24 lg:pl-32">
         <div className="max-w-3xl">
 
           {/* Logo + nome */}
@@ -39,9 +39,9 @@ export default function HeroSection() {
               alt="Logo Jet Salvador"
               width={56}
               height={56}
-              className="rounded-full border-2 border-white/20 shadow-lg"
+              className="rounded-full border-2 border-white/20 shadow-lg w-9 h-9 md:w-14 md:h-14"
             />
-            <span className="font-title font-bold text-white text-lg md:text-xl tracking-wide">
+            <span className="font-title font-bold text-white text-sm md:text-xl tracking-wide">
               Jet Salvador
             </span>
           </motion.div>
@@ -51,7 +51,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 32 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-            className="font-title font-bold leading-[1.04] text-white mb-3 md:mb-7 text-[1.55rem] md:text-[2.5rem] lg:text-[3.25rem]"
+            className="font-title font-bold leading-[1.22] md:leading-[1.04] text-white mb-3 md:mb-7 text-[1.55rem] md:text-[2.5rem] lg:text-[3.25rem]"
           >
             Adquira sua habilitação
             <br />
