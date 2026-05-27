@@ -52,8 +52,30 @@ export function FinalCTASection() {
         <ImageColumn srcs={col(3)} offsetY={0} />
       </div>
 
+      {/* ── Bottom center columns — 3 colunas, apenas abaixo do CTA ── */}
+      <div className="hidden xl:flex gap-2 p-2 absolute bottom-0 left-1/2 -translate-x-1/2 pointer-events-none">
+        <div className="flex flex-col gap-2 flex-shrink-0" style={{ transform: "translateY(-30px)" }}>
+          {col(2, 2).map((src, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={i} src={src} alt="" className="w-[155px] h-[100px] object-cover rounded-xl flex-shrink-0" loading="lazy" />
+          ))}
+        </div>
+        <div className="flex flex-col gap-2 flex-shrink-0">
+          {col(6, 2).map((src, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={i} src={src} alt="" className="w-[155px] h-[100px] object-cover rounded-xl flex-shrink-0" loading="lazy" />
+          ))}
+        </div>
+        <div className="flex flex-col gap-2 flex-shrink-0" style={{ transform: "translateY(-15px)" }}>
+          {col(10, 2).map((src, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={i} src={src} alt="" className="w-[155px] h-[100px] object-cover rounded-xl flex-shrink-0" loading="lazy" />
+          ))}
+        </div>
+      </div>
+
       {/* ── Center copy ── */}
-      <div className="relative z-10 flex items-center justify-center py-20 px-6 xl:px-[160px]" style={{ minHeight: 700 }}>
+      <div className="relative z-10 flex items-center justify-center py-20 px-6 xl:px-[160px]" style={{ minHeight: 820 }}>
         {/* Glass rectangle — wide */}
         <div className="relative z-20 max-w-5xl w-full rounded-3xl px-12 py-8"
           style={{
