@@ -62,9 +62,31 @@ export function FinalCTASection() {
   return (
     <section className="relative w-full bg-[#0A1628] overflow-hidden" style={{ minHeight: 900 }}>
 
-      {/* ── Bento grid — ocupa todo o background ── */}
+      {/* ── Mobile grid: 3 × 4 simples ── */}
       <div
-        className="grid absolute inset-0"
+        className="xl:hidden absolute inset-0 grid"
+        style={{
+          gridTemplateColumns: "repeat(3, 1fr)",
+          gridTemplateRows: "repeat(4, 1fr)",
+          gap: 6,
+          padding: 6,
+        }}
+      >
+        {IMAGES.map((src, i) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={i}
+            src={src}
+            alt=""
+            className="w-full h-full object-cover rounded-lg"
+            loading="lazy"
+          />
+        ))}
+      </div>
+
+      {/* ── Bento grid (xl+) — 12 colunas ── */}
+      <div
+        className="hidden xl:grid absolute inset-0"
         style={{
           gridTemplateColumns: "repeat(12, 1fr)",
           gridTemplateRows: "repeat(6, 1fr)",
