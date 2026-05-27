@@ -66,7 +66,7 @@ export default function DesireSection() {
               href="https://wa.me/5571991011008"
               target="_blank"
               rel="noopener noreferrer"
-              label="Quero Tirar Minha Habilitação"
+              label="Quero viver essa experiência"
             />
           </motion.div>
 

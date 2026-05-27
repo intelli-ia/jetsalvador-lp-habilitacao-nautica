@@ -80,7 +80,7 @@ export default function AboutSection() {
               href="https://wa.me/5571991011008"
               target="_blank"
               rel="noopener noreferrer"
-              label="Quero Tirar Minha Habilitação"
+              label="Começar com a Jet Salvador"
             />
           </motion.div>
 

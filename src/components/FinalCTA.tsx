@@ -3,81 +3,102 @@
 import { motion } from "motion/react";
 import { CTAButton } from "@/components/ui/CTAButton";
 
-const images = [
+const IMAGES = [
   "/cta/gallery-01.webp", "/cta/gallery-02.webp", "/cta/gallery-03.webp",
   "/cta/gallery-04.webp", "/cta/gallery-05.webp", "/cta/gallery-06.webp",
   "/cta/gallery-07.webp", "/cta/gallery-08.webp", "/cta/gallery-09.webp",
   "/cta/gallery-10.webp", "/cta/gallery-11.webp", "/cta/gallery-12.webp",
 ];
 
-function col(start: number, n = 7): string[] {
-  return Array.from({ length: n }, (_, i) => images[(start + i) % images.length]);
+/* ------------------------------------------------------------------ */
+/* 12 colunas × 6 linhas — 25 células com proporções variadas         */
+/* Cada linha soma exatamente 12 colunas                              */
+/* ------------------------------------------------------------------ */
+interface Cell {
+  src: string;
+  col: number;
+  cspan: number;
+  row: number;
+  rspan: number;
 }
 
-function ImageColumn({ srcs, offsetY = 0 }: { srcs: string[]; offsetY?: number }) {
-  return (
-    <div className="flex flex-col gap-2 flex-shrink-0" style={{ paddingTop: offsetY }}>
-      {srcs.map((src, i) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          key={i}
-          src={src}
-          alt=""
-          className="w-[155px] h-[100px] object-cover rounded-xl flex-shrink-0"
-          loading="lazy"
-        />
-      ))}
-    </div>
-  );
-}
+const BENTO: Cell[] = [
+  // ── Linhas 1–2 (células tall) ─────────────────────────────────────
+  { src: IMAGES[11], col: 1,  cspan: 1, row: 1, rspan: 1 }, // col 1 topo
+  { src: IMAGES[10], col: 1,  cspan: 1, row: 2, rspan: 1 }, // col 1 baixo
+  { src: IMAGES[0],  col: 2,  cspan: 2, row: 1, rspan: 2 }, // tall (cols 2-3)
+  { src: IMAGES[1],  col: 4,  cspan: 2, row: 1, rspan: 1 },
+  { src: IMAGES[2],  col: 6,  cspan: 3, row: 1, rspan: 2 }, // tall
+  { src: IMAGES[3],  col: 9,  cspan: 1, row: 1, rspan: 2 }, // tall estreito
+  { src: IMAGES[4],  col: 10, cspan: 3, row: 1, rspan: 1 },
+  { src: IMAGES[5],  col: 4,  cspan: 2, row: 2, rspan: 1 },
+  { src: IMAGES[6],  col: 10, cspan: 3, row: 2, rspan: 1 },
+  // ── Linhas 3–4 (células tall) ─────────────────────────────────────
+  { src: IMAGES[7],  col: 1,  cspan: 2, row: 3, rspan: 1 },
+  { src: IMAGES[8],  col: 3,  cspan: 4, row: 3, rspan: 2 }, // tall
+  { src: IMAGES[9],  col: 7,  cspan: 2, row: 3, rspan: 1 },
+  { src: IMAGES[10], col: 9,  cspan: 1, row: 3, rspan: 2 }, // tall estreito
+  { src: IMAGES[11], col: 10, cspan: 3, row: 3, rspan: 1 },
+  { src: IMAGES[0],  col: 1,  cspan: 2, row: 4, rspan: 1 },
+  { src: IMAGES[1],  col: 7,  cspan: 2, row: 4, rspan: 1 },
+  { src: IMAGES[2],  col: 10, cspan: 3, row: 4, rspan: 1 },
+  // ── Linha 5 ───────────────────────────────────────────────────────
+  { src: IMAGES[3],  col: 1,  cspan: 3, row: 5, rspan: 1 },
+  { src: IMAGES[4],  col: 4,  cspan: 2, row: 5, rspan: 1 },
+  { src: IMAGES[5],  col: 6,  cspan: 2, row: 5, rspan: 1 },
+  { src: IMAGES[6],  col: 8,  cspan: 2, row: 5, rspan: 1 },
+  { src: IMAGES[7],  col: 10, cspan: 3, row: 5, rspan: 1 },
+  // ── Linha 6 ───────────────────────────────────────────────────────
+  { src: IMAGES[8],  col: 1,  cspan: 2, row: 6, rspan: 1 },
+  { src: IMAGES[9],  col: 3,  cspan: 3, row: 6, rspan: 1 },
+  { src: IMAGES[10], col: 6,  cspan: 2, row: 6, rspan: 1 },
+  { src: IMAGES[11], col: 8,  cspan: 3, row: 6, rspan: 1 },
+  { src: IMAGES[0],  col: 11, cspan: 2, row: 6, rspan: 1 },
+];
+
+/* ------------------------------------------------------------------ */
 
 export function FinalCTASection() {
   return (
-    <section className="relative w-full bg-[#0A1628] overflow-hidden">
+    <section className="relative w-full bg-[#0A1628] overflow-hidden" style={{ minHeight: 900 }}>
 
-      {/* ── Overlay escuro sobre o mosaico ── */}
+      {/* ── Bento grid — ocupa todo o background ── */}
+      <div
+        className="hidden xl:grid absolute inset-0"
+        style={{
+          gridTemplateColumns: "repeat(12, 1fr)",
+          gridTemplateRows: "repeat(6, 1fr)",
+          gap: 10,
+          padding: 10,
+        }}
+      >
+        {BENTO.map((cell, i) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={i}
+            src={cell.src}
+            alt=""
+            className="w-full h-full object-cover rounded-xl"
+            loading="lazy"
+            style={{
+              gridColumn: `${cell.col} / span ${cell.cspan}`,
+              gridRow: `${cell.row} / span ${cell.rspan}`,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* ── Overlay escuro sobre o bento ── */}
       <div className="hidden xl:block absolute inset-0 bg-black/50 z-[5] pointer-events-none" />
 
-      {/* ── Left image columns (xl+) — 3 colunas ── */}
-      <div className="hidden xl:flex gap-2 p-2 absolute left-0 top-0 bottom-0">
-        <ImageColumn srcs={col(0)} offsetY={0} />
-        <ImageColumn srcs={col(3)} offsetY={55} />
-        <ImageColumn srcs={col(6)} offsetY={25} />
-      </div>
-
-      {/* ── Right image columns (xl+) — 3 colunas ── */}
-      <div className="hidden xl:flex gap-2 p-2 absolute right-0 top-0 bottom-0">
-        <ImageColumn srcs={col(9)} offsetY={25} />
-        <ImageColumn srcs={col(0)} offsetY={55} />
-        <ImageColumn srcs={col(3)} offsetY={0} />
-      </div>
-
-      {/* ── Bottom center columns — 3 colunas, apenas abaixo do CTA ── */}
-      <div className="hidden xl:flex gap-2 p-2 absolute bottom-0 left-1/2 -translate-x-1/2 pointer-events-none">
-        <div className="flex flex-col gap-2 flex-shrink-0" style={{ transform: "translateY(-30px)" }}>
-          {col(2, 2).map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={i} src={src} alt="" className="w-[155px] h-[100px] object-cover rounded-xl flex-shrink-0" loading="lazy" />
-          ))}
-        </div>
-        <div className="flex flex-col gap-2 flex-shrink-0">
-          {col(6, 2).map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={i} src={src} alt="" className="w-[155px] h-[100px] object-cover rounded-xl flex-shrink-0" loading="lazy" />
-          ))}
-        </div>
-        <div className="flex flex-col gap-2 flex-shrink-0" style={{ transform: "translateY(-15px)" }}>
-          {col(10, 2).map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={i} src={src} alt="" className="w-[155px] h-[100px] object-cover rounded-xl flex-shrink-0" loading="lazy" />
-          ))}
-        </div>
-      </div>
-
       {/* ── Center copy ── */}
-      <div className="relative z-10 flex items-center justify-center py-20 px-6 xl:px-[160px]" style={{ minHeight: 820 }}>
-        {/* Glass rectangle — wide */}
-        <div className="relative z-20 max-w-5xl w-full rounded-3xl px-12 py-8"
+      <div
+        className="relative z-10 flex items-center justify-center py-20 px-6 xl:px-[160px]"
+        style={{ minHeight: 900 }}
+      >
+        {/* Glass rectangle */}
+        <div
+          className="relative z-20 max-w-5xl w-full rounded-3xl px-12 py-8"
           style={{
             background: "rgba(255, 255, 255, 0.04)",
             backdropFilter: "blur(12px)",
@@ -85,55 +106,54 @@ export function FinalCTASection() {
             border: "1px solid rgba(255, 255, 255, 0.08)",
           }}
         >
-          {/* Copy — constrained width, centered inside the glass */}
           <div className="max-w-2xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="mb-8"
-          >
-            <span className="inline-block text-[#00B8D9] font-semibold text-sm uppercase tracking-widest mb-4">
-              Sua jornada começa agora
-            </span>
-            <h2 className="font-title text-3xl md:text-5xl font-bold text-white leading-tight mb-5">
-              Tire sua habilitação náutica com quem mais entende{"\u00A0"}do{"\u00A0"}assunto.
-            </h2>
-            <p className="text-white/60 text-lg font-light leading-relaxed">
-              Mais de 500 alunos formados, 95% de aprovação nos exames oficiais
-              e 15 anos de experiência na Baía de Todos os Santos. Sua
-              habilitação está em boas mãos.
-            </p>
-          </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="mb-8"
+            >
+              <span className="inline-block text-[#00B8D9] font-semibold text-sm uppercase tracking-widest mb-4">
+                Sua jornada começa agora
+              </span>
+              <h2 className="font-title text-3xl md:text-5xl font-bold text-white leading-tight mb-5">
+                Tire sua habilitação náutica com quem mais entende{"\u00A0"}do{"\u00A0"}assunto.
+              </h2>
+              <p className="text-white/60 text-lg font-light leading-relaxed">
+                Mais de 500 alunos formados, 95% de aprovação nos exames oficiais
+                e 15 anos de experiência na Baía de Todos os Santos. Sua
+                habilitação está em boas mãos.
+              </p>
+            </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            viewport={{ once: true }}
-            className="flex justify-center items-center mb-6"
-          >
-            <CTAButton
-              href="https://wa.me/5571991011008"
-              target="_blank"
-              rel="noopener noreferrer"
-              label="Quero Tirar Minha Habilitação"
-            />
-          </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              viewport={{ once: true }}
+              className="flex justify-center items-center mb-6"
+            >
+              <CTAButton
+                href="https://wa.me/5571991011008"
+                target="_blank"
+                rel="noopener noreferrer"
+                label="Garantir minha vaga agora"
+              />
+            </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            viewport={{ once: true }}
-            className="text-white/40 text-sm flex items-center justify-center gap-2"
-          >
-            <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-            Atendimento 24h no WhatsApp
-          </motion.p>
-          </div>{/* end copy */}
-        </div>{/* end glass */}
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+              viewport={{ once: true }}
+              className="text-white/40 text-sm flex items-center justify-center gap-2"
+            >
+              <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+              Atendimento 24h no WhatsApp
+            </motion.p>
+          </div>
+        </div>
       </div>
     </section>
   );

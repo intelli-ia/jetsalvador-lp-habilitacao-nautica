@@ -112,7 +112,7 @@ export default function FAQSection() {
             href="https://wa.me/5571991011008"
             target="_blank"
             rel="noopener noreferrer"
-            label="Quero Tirar Minha Habilitação"
+            label="Quero entrar em contato"
           />
         </motion.div>
 
