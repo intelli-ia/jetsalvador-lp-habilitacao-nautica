@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { CTAButton } from "@/components/ui/CTAButton";
 
 const steps = [
@@ -18,202 +18,228 @@ const steps = [
   },
   {
     number: "03",
-    title: "Chegue na prova\npreparado e confiante",
-    body: "Com nosso método de alta aprovação, você faz a sua prova com a tranquilidade que um navegador deve ter.",
-  },
-  {
-    number: "04",
     title: "Faça suas aulas\npráticas com Barretão",
     body: "Aprenda a navegar com quem entende e carrega o título de um dos melhores do Brasil.",
   },
   {
+    number: "04",
+    title: "Chegue na prova\npreparado e confiante",
+    body: "Com nosso método de alta aprovação, você faz a sua prova com a tranquilidade que um navegador deve ter.",
+  },
+  {
     number: "05",
-    title: "Documento emitido, você agora\né um navegador moralizado!",
+    title: "Receba a sua\nhabilitação náutica!",
     body: "Com sua habilitação em mãos, coloque a sua embarcação na água e desfrute das maravilhas do mundo náutico.",
   },
 ];
 
-export default function ProcessSection() {
-  const sectionRef = useRef<HTMLElement>(null);
+function StepCard({
+  step,
+  index,
+}: {
+  step: (typeof steps)[number];
+  index: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-10% 0px -10% 0px" });
+  const isLeft = index % 2 === 0;
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
-  });
+  const content = (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, x: isLeft ? -40 : 40 }}
+      animate={isInView ? { opacity: 1, x: 0 } : {}}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      className={`max-w-md ${isLeft ? "text-right pr-4 md:pr-8" : "text-left pl-4 md:pl-8"}`}
+    >
+      <span className="font-title font-bold text-white/10 text-[48px] md:text-[80px] leading-none select-none">
+        {step.number}
+      </span>
+      <h3 className="font-title font-bold text-white text-[17px] md:text-[24px] lg:text-[28px] leading-snug mb-2 whitespace-pre-line">
+        {step.title}
+      </h3>
+      <p className="text-white/60 text-[14px] md:text-[17px] leading-relaxed">
+        {step.body}
+      </p>
+    </motion.div>
+  );
 
-  // H1: entra, segura, some — steps só aparecem DEPOIS que o H1 acabou (0.20)
-  const headerOpacity = useTransform(scrollYProgress, [0, 0.06, 0.14, 0.20], [0, 1, 1, 0]);
-  const headerY      = useTransform(scrollYProgress, [0, 0.06, 0.14, 0.20], [30, 0, 0, -14]);
-
-  // Steps: gap uniforme de 0.14 entre cada enter-start
-  // crossfade: saída do atual coincide com entrada do próximo
-  const s0Opacity = useTransform(scrollYProgress, [0.20, 0.27, 0.34, 0.41], [0, 1, 1, 0]);
-  const s0Y       = useTransform(scrollYProgress, [0.20, 0.27, 0.34, 0.41], [22, 0, 0, -14]);
-
-  const s1Opacity = useTransform(scrollYProgress, [0.34, 0.41, 0.48, 0.55], [0, 1, 1, 0]);
-  const s1Y       = useTransform(scrollYProgress, [0.34, 0.41, 0.48, 0.55], [22, 0, 0, -14]);
-
-  const s2Opacity = useTransform(scrollYProgress, [0.48, 0.55, 0.62, 0.69], [0, 1, 1, 0]);
-  const s2Y       = useTransform(scrollYProgress, [0.48, 0.55, 0.62, 0.69], [22, 0, 0, -14]);
-
-  const s3Opacity = useTransform(scrollYProgress, [0.62, 0.69, 0.76, 0.83], [0, 1, 1, 0]);
-  const s3Y       = useTransform(scrollYProgress, [0.62, 0.69, 0.76, 0.83], [22, 0, 0, -14]);
-
-  // Step 05: aparece, fica — keypoint em 1.0 garante sem fade-out
-  const s4Opacity = useTransform(scrollYProgress, [0.76, 0.83, 1.0], [0, 1, 1]);
-  const s4Y       = useTransform(scrollYProgress, [0.76, 0.83, 1.0], [22, 0, 0]);
-
-  // CTA mobile: mesmo mecanismo do bloco 05, keypoints explícitos
-  const ctaMobileOpacity = useTransform(scrollYProgress, [0, 0.76, 0.83, 1.0], [0, 0, 1, 1]);
-  const ctaMobileY       = useTransform(scrollYProgress, [0, 0.76, 0.83, 1.0], [22, 22, 0, 0]);
-
-  // CTA desktop: mesmo mecanismo do bloco 05, keypoints explícitos
-  const ctaOpacity = useTransform(scrollYProgress, [0, 0.89, 0.97, 1.0], [0, 0, 1, 1]);
-  const ctaY       = useTransform(scrollYProgress, [0, 0.89, 0.97, 1.0], [22, 22, 0, 0]);
-
-  // Zoom leve progressivo na imagem de fundo (desktop)
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
-
-  const stepAnims = [
-    { opacity: s0Opacity, y: s0Y },
-    { opacity: s1Opacity, y: s1Y },
-    { opacity: s2Opacity, y: s2Y },
-    { opacity: s3Opacity, y: s3Y },
-  ];
+  const dot = (
+    <div className="flex justify-center">
+      <motion.div
+        initial={{ scale: 0 }}
+        animate={isInView ? { scale: 1 } : {}}
+        transition={{ duration: 0.4, delay: 0.2 }}
+        className="relative z-10 mt-4 w-4 h-4 md:w-5 md:h-5 rounded-full bg-amber-400 border-[3px] border-white/20 shadow-[0_0_12px_rgba(251,191,36,0.4)]"
+      />
+    </div>
+  );
 
   return (
-    <section
-      ref={sectionRef}
-      id="processo"
-      className="relative"
-      style={{ height: "750vh" }}
-    >
-      {/* Sticky viewport container */}
-      <div className="sticky top-0 h-screen flex items-center overflow-hidden">
+    <div className="relative grid grid-cols-[1fr_40px_1fr] md:grid-cols-[1fr_64px_1fr] items-start">
+      {/* Col 1 */}
+      <div className="flex justify-end">
+        {isLeft && content}
+      </div>
 
-        {/* Background image — locked in place */}
-        <div className="absolute inset-0 -z-10 overflow-hidden">
-          <motion.div
-            style={{ scale: bgScale }}
-            className="absolute inset-0 hidden md:block"
-          >
-            <Image
-              src="/222222222222222222.webp"
-              alt="Casal se divertindo no jet ski"
-              fill
-              className="object-cover object-center"
-              priority
-            />
-          </motion.div>
-          {/* Mobile: com zoom igual ao desktop */}
-          <motion.div style={{ scale: bgScale }} className="absolute inset-0 md:hidden">
-            <Image
-              src="/222222222222222222.webp"
-              alt="Casal se divertindo no jet ski"
-              fill
-              className="object-cover object-[30%_70%]"
-              priority
-            />
-          </motion.div>
-          {/* Overlay mobile para legibilidade */}
-          <div className="absolute inset-0 bg-black/45 md:bg-transparent" />
+      {/* Col 2 — dot */}
+      {dot}
+
+      {/* Col 3 */}
+      <div className="flex justify-start">
+        {!isLeft && content}
+      </div>
+    </div>
+  );
+}
+
+/* Mobile step card — all on the right side of the line */
+function MobileStepCard({
+  step,
+}: {
+  step: (typeof steps)[number];
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-10% 0px -10% 0px" });
+
+  return (
+    <div className="relative grid grid-cols-[32px_1fr] items-start">
+      {/* Dot */}
+      <div className="flex justify-center">
+        <motion.div
+          initial={{ scale: 0 }}
+          animate={isInView ? { scale: 1 } : {}}
+          transition={{ duration: 0.4, delay: 0.2 }}
+          className="relative z-10 mt-4 w-3.5 h-3.5 rounded-full bg-amber-400 border-[2.5px] border-white/20 shadow-[0_0_10px_rgba(251,191,36,0.4)]"
+        />
+      </div>
+
+      {/* Content */}
+      <motion.div
+        ref={ref}
+        initial={{ opacity: 0, y: 24 }}
+        animate={isInView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="pl-4"
+      >
+        <span className="font-title font-bold text-white/10 text-[40px] leading-none select-none">
+          {step.number}
+        </span>
+        <h3 className="font-title font-bold text-white text-[17px] leading-snug mb-1.5 whitespace-pre-line">
+          {step.title}
+        </h3>
+        <p className="text-white/60 text-[14px] leading-relaxed">
+          {step.body}
+        </p>
+      </motion.div>
+    </div>
+  );
+}
+
+export default function ProcessSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start center", "end center"],
+  });
+
+  const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+
+  return (
+    <section ref={sectionRef} id="processo" className="relative py-20 md:py-32 overflow-hidden">
+      {/* Background image */}
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 hidden md:block">
+          <Image
+            src="/222222222222222222.webp"
+            alt="Casal se divertindo no jet ski"
+            fill
+            className="object-cover object-center"
+            priority
+          />
         </div>
+        <div className="absolute inset-0 md:hidden">
+          <Image
+            src="/222222222222222222.webp"
+            alt="Casal se divertindo no jet ski"
+            fill
+            className="object-cover object-[30%_70%]"
+            priority
+          />
+        </div>
+        <div className="absolute inset-0 bg-black/55 md:bg-black/50" />
+      </div>
 
-        {/* Content panel */}
-        <div className="container mx-auto px-6 md:px-16 flex justify-center md:justify-end">
-          <div className="w-full md:max-w-[860px] md:mt-10">
+      <div className="container mx-auto px-6 md:px-16">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-10%" }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16 md:mb-24"
+        >
+          <span className="inline-block text-white/60 font-semibold text-sm uppercase tracking-widest mb-2">
+            Passo a passo
+          </span>
+          <h2 className="font-title text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
+            Veja como é simples conquistar
+            <br />
+            o seu passaporte para o mar:
+          </h2>
+        </motion.div>
 
-            {/* Container compartilhado: H1 define a altura, steps ficam absolute em cima */}
-            <div className="relative mb-4">
+        {/* Desktop stepper — alternating sides */}
+        <div ref={timelineRef} className="relative hidden md:block max-w-5xl mx-auto">
+          {/* Background line */}
+          <div className="absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-white/10" />
+          {/* Animated progress line */}
+          <motion.div
+            style={{ height: lineHeight }}
+            className="absolute left-1/2 top-0 w-[2px] -translate-x-1/2 bg-gradient-to-b from-amber-400 to-amber-500 origin-top"
+          />
 
-              {/* H1 — no fluxo normal, estabelece a altura do container */}
-              <motion.div style={{ opacity: headerOpacity, y: headerY }}>
-                <span className="inline-block text-white/60 font-semibold text-sm uppercase tracking-widest mb-2">
-                  Passo a passo
-                </span>
-                <h2 className="font-title text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
-                  Veja como é simples conquistar
-                  <br />
-                  o seu passaporte para o mar:
-                </h2>
-              </motion.div>
-
-              {/* Steps 01–04 na mesma posição do H1 */}
-              {steps.slice(0, 4).map((step, i) => (
-                <motion.div
-                  key={step.number}
-                  style={{ opacity: stepAnims[i].opacity, y: stepAnims[i].y }}
-                  className="absolute inset-0 flex flex-col md:flex-row items-start md:items-center gap-0 md:gap-10"
-                >
-                  <span
-                    aria-hidden
-                    className="flex-shrink-0 font-title font-bold leading-none text-white/[0.08] text-[70px] md:text-[185px] select-none pointer-events-none"
-                  >
-                    {step.number}
-                  </span>
-                  <div className="w-full">
-                    <h3 className="font-title font-bold text-white text-[19px] md:text-[33px] leading-snug mb-2 whitespace-pre-line">
-                      {step.title}
-                    </h3>
-                    <p className="text-white/60 text-[15px] md:text-[21px] leading-relaxed md:max-w-md">
-                      {step.body}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
-
-              {/* Step 05 na mesma posição */}
-              <motion.div
-                style={{ opacity: s4Opacity, y: s4Y }}
-                className="absolute inset-0 flex flex-col md:flex-row items-start md:items-center gap-0 md:gap-10"
-              >
-                <span
-                  aria-hidden
-                  className="flex-shrink-0 font-title font-bold leading-none text-white/[0.08] text-[70px] md:text-[185px] select-none pointer-events-none"
-                >
-                  {steps[4].number}
-                </span>
-                <div className="w-full">
-                  <h3 className="font-title font-bold text-white text-[19px] md:text-[33px] leading-snug mb-2 whitespace-pre-line">
-                    {steps[4].title}
-                  </h3>
-                  <p className="text-white/60 text-[15px] md:text-[21px] leading-relaxed md:max-w-md">
-                    {steps[4].body}
-                  </p>
-                </div>
-              </motion.div>
-
-            </div>
-
-            {/* CTA mobile — mesmo mecanismo do bloco 05 */}
-            <motion.div style={{ opacity: ctaMobileOpacity, y: ctaMobileY }} className="block md:hidden mt-16">
-              <CTAButton
-                href="https://wa.me/5571991011008"
-                target="_blank"
-                rel="noopener noreferrer"
-                label="Quero garantir minha vaga"
-                size="sm"
-              />
-            </motion.div>
-
-            {/* CTA desktop — mesmo comportamento do bloco 05 */}
-            <motion.div style={{ opacity: ctaOpacity, y: ctaY }} className="hidden md:flex items-center gap-10">
-              <span
-                aria-hidden
-                className="flex-shrink-0 font-title font-bold leading-none text-transparent text-[185px] select-none pointer-events-none"
-              >
-                05
-              </span>
-              <CTAButton
-                href="https://wa.me/5571991011008"
-                target="_blank"
-                rel="noopener noreferrer"
-                label="Quero garantir minha vaga"
-              />
-            </motion.div>
-
+          <div className="flex flex-col gap-10 lg:gap-14">
+            {steps.map((step, i) => (
+              <StepCard key={step.number} step={step} index={i} />
+            ))}
           </div>
         </div>
+
+        {/* Mobile stepper — single column */}
+        <div className="relative md:hidden max-w-lg mx-auto">
+          {/* Background line */}
+          <div className="absolute left-[15px] top-0 bottom-0 w-[2px] bg-white/10" />
+          {/* Animated progress line */}
+          <motion.div
+            style={{ height: lineHeight }}
+            className="absolute left-[15px] top-0 w-[2px] bg-gradient-to-b from-amber-400 to-amber-500 origin-top"
+          />
+
+          <div className="flex flex-col gap-8">
+            {steps.map((step, i) => (
+              <MobileStepCard key={step.number} step={step} />
+            ))}
+          </div>
+        </div>
+
+        {/* CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="flex justify-center mt-16 md:mt-24"
+        >
+          <CTAButton
+            href="https://wa.me/5571991011008"
+            target="_blank"
+            rel="noopener noreferrer"
+            label="Quero garantir minha vaga"
+          />
+        </motion.div>
       </div>
     </section>
   );
