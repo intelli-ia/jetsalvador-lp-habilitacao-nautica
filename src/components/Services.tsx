@@ -139,13 +139,20 @@ function MobileStepCard({
 export default function ProcessSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
+  const mobileTimelineRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: timelineRef,
     offset: ["start center", "end center"],
   });
 
+  const { scrollYProgress: mobileScrollYProgress } = useScroll({
+    target: mobileTimelineRef,
+    offset: ["start center", "end center"],
+  });
+
   const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const mobileLineHeight = useTransform(mobileScrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
     <section ref={sectionRef} id="processo" className="relative py-20 md:py-32 overflow-hidden">
@@ -187,7 +194,7 @@ export default function ProcessSection() {
           <h2 className="font-title text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
             Veja como é simples conquistar
             <br />
-            o seu passaporte para o mar:
+            a sua habilitação náutica:
           </h2>
         </motion.div>
 
@@ -209,12 +216,12 @@ export default function ProcessSection() {
         </div>
 
         {/* Mobile stepper — single column */}
-        <div className="relative md:hidden max-w-lg mx-auto">
+        <div ref={mobileTimelineRef} className="relative md:hidden max-w-lg mx-auto">
           {/* Background line */}
           <div className="absolute left-[15px] top-0 bottom-0 w-[2px] bg-white/10" />
           {/* Animated progress line */}
           <motion.div
-            style={{ height: lineHeight }}
+            style={{ height: mobileLineHeight }}
             className="absolute left-[15px] top-0 w-[2px] bg-gradient-to-b from-amber-400 to-amber-500 origin-top"
           />
 

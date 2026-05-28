@@ -46,10 +46,10 @@ export default function Header() {
   }, []);
 
   return (
-    <header className={`fixed top-5 left-0 right-0 z-50 flex justify-center px-4 transition-all duration-500 ease-out ${
+    <header className={`fixed top-5 left-0 right-0 z-50 flex justify-center px-4 transition-[opacity,transform] duration-500 ease-out ${
       visible ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-4 pointer-events-none"
     }`}>
-      <div className="flex items-center justify-between gap-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2.5 shadow-lg w-full max-w-xl">
+      <div style={{ WebkitBackdropFilter: "blur(12px)", backdropFilter: "blur(12px)" }} className="flex items-center justify-between gap-6 bg-white/10 border border-white/20 rounded-full px-4 py-2.5 shadow-lg w-full max-w-xl transform-gpu">
 
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 group flex-shrink-0">
