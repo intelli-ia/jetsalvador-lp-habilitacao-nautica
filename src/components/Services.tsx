@@ -241,7 +241,7 @@ export default function ProcessSection() {
           className="flex justify-center mt-16 md:mt-24"
         >
           <CTAButton
-            href="https://wa.me/5571991011008"
+            href="https://wa.me/557199891008"
             target="_blank"
             rel="noopener noreferrer"
             label="Quero garantir minha vaga"

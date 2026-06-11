@@ -81,7 +81,7 @@ export default function HeroSection() {
             className="flex flex-col sm:flex-row items-center md:items-start gap-5 mb-5 md:mb-12"
           >
             <CTAButton
-              href="https://wa.me/5571991011008"
+              href="https://wa.me/557199891008"
               target="_blank"
               rel="noopener noreferrer"
               label="Quero tirar minha habilitação"

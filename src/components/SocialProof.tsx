@@ -103,7 +103,7 @@ export default function TestimonialsSection() {
             E você será o nosso próximo piloto!
           </p>
           <CTAButton
-            href="https://wa.me/5571991011008"
+            href="https://wa.me/557199891008"
             target="_blank"
             rel="noopener noreferrer"
             label="Quero ser o próximo"

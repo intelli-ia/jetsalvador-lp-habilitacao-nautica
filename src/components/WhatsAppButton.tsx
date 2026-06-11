@@ -18,7 +18,7 @@ export default function WhatsAppButton() {
   }, []);
 
   const handleClick = () => {
-    window.open('https://wa.me/5571991011008', '_blank', 'noopener,noreferrer');
+    window.open('https://wa.me/557199891008', '_blank', 'noopener,noreferrer');
   };
 
   return (

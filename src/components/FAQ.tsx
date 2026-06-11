@@ -109,7 +109,7 @@ export default function FAQSection() {
             Ainda tem dúvidas? Fale com a gente agora pelo WhatsApp.
           </p>
           <CTAButton
-            href="https://wa.me/5571991011008"
+            href="https://wa.me/557199891008"
             target="_blank"
             rel="noopener noreferrer"
             label="Quero entrar em contato"

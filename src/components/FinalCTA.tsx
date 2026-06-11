@@ -155,7 +155,7 @@ export function FinalCTASection() {
               className="flex justify-center items-center mb-6"
             >
               <CTAButton
-                href="https://wa.me/5571991011008"
+                href="https://wa.me/557199891008"
                 target="_blank"
                 rel="noopener noreferrer"
                 label="Garantir minha vaga agora"
