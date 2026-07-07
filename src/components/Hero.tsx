@@ -51,13 +51,9 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 32 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-            className="font-title font-bold leading-[1.22] md:leading-[1.04] text-white mb-3 md:mb-7 text-[1.85rem] md:text-[2.5rem] lg:text-[3.25rem]"
+            className="font-title font-bold leading-[1.22] md:leading-[1.04] text-white mb-3 md:mb-7 text-[1.85rem] md:text-[2.5rem] lg:text-[3.25rem] md:max-w-xl lg:max-w-2xl"
           >
-            Adquira sua habilitação
-            <br />
-            náutica de forma mais fácil{" "}
-            <br className="hidden md:block" />
-            do que você imagina.
+            Adquira sua Habilitação Náutica para JetSki e Lancha em Salvador
           </motion.h1>
 
           {/* Subheadline */}
@@ -65,12 +61,9 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.4, ease: "easeOut" }}
-            className="text-white/65 text-base md:text-xl font-light leading-relaxed max-w-2xl mb-5 md:mb-10"
+            className="text-white/65 text-base md:text-xl font-light leading-relaxed max-w-2xl md:max-w-lg mb-5 md:mb-10"
           >
-            Com mais de 15 anos de experiência no mercado, oferecemos uma
-            formação completa para você assumir o leme com total segurança,
-            <br className="hidden md:block" />
-            zero dor de cabeça e sem pesar no bolso.
+            Com mais de 15 anos de experiência e mais de 500 alunos formados, oferecemos uma formação completa para você navegar sem pesar no bolso.
           </motion.p>
 
           {/* CTA */}
@@ -97,8 +90,8 @@ export default function HeroSection() {
           >
             {[
               { num: 500, prefix: "+", suffix: "", label: "alunos formados" },
-              { num: 95,  prefix: "",  suffix: "%", label: "taxa de aprovação" },
-              { num: 15,  prefix: "",  suffix: "+", label: "anos de experiência" },
+              { num: 95, prefix: "", suffix: "%", label: "taxa de aprovação" },
+              { num: 15, prefix: "", suffix: "+", label: "anos de experiência" },
             ].map((stat, i) => (
               <div key={i} className="flex flex-col px-3 md:px-5 first:pl-0">
                 <AnimatedNumber

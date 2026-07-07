@@ -14,16 +14,16 @@ const faqs = [
     a: "Pelo contrário! Tirar sua habilitação náutica costuma ter um custo menor do que tirar a CNH de carro. Com validade de 10 anos, na JetSalvador o valor do pacote cobre todo o processo, sem taxas surpresas no meio do caminho.",
   },
   {
-    q: "Nunca cheguei nem perto de um leme. Será que vou conseguir?",
-    a: "A ideia de que navegar é difícil é um mito. Nosso método foi criado justamente para quem está começando do zero. Com 15 anos de experiência, garantimos que você aprende na prática, no seu ritmo, de forma simples e segura.",
+    q: "O despachante náutico está incluso no processo?",
+    a: "Sim! A JetSalvador cuida de todo o processo burocrático por você. Somos despachantes náuticos credenciados e resolvemos toda a papelada junto à Marinha, sem que você precise se preocupar com nada disso. Do início ao fim, é tudo com a gente.",
   },
   {
     q: "O que exatamente está incluso no serviço da JetSalvador?",
     a: "Tudo o que você precisa. Desde a parte burocrática (somos despachantes e resolvemos a papelada com a Marinha), até o material teórico focado na prova e as aulas práticas com nossos instrutores credenciados. Você não precisa correr atrás de nada por fora.",
   },
   {
-    q: "Vale a pena tirar a carteira se eu for navegar poucas vezes no ano?",
-    a: "Muito! Sua habilitação tem validade de 10 anos. Imagine viajar para a praia e ter a liberdade de alugar um Jet Ski na hora, sem depender de ninguém. É a garantia de que, quando a oportunidade surgir, você estará pronto.",
+    q: "Posso alugar um Jet Ski pela JetSalvador depois de habilitado?",
+    a: "Com certeza! A JetSalvador oferece serviço de aluguel de embarcações e, para quem é aluno ou ex-aluno, há descontos especiais. Ou seja, você tira a habilitação com a gente e já sai navegando por um preço ainda melhor.",
   },
 ];
 
