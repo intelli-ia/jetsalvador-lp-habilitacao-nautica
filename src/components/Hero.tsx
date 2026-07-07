@@ -7,7 +7,7 @@ import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 
 export default function HeroSection() {
   return (
-    <section id="hero" className="relative w-full min-h-[100vh] md:min-h-[118vh] flex items-start md:items-center rounded-b-[4rem] md:rounded-b-[5.5rem] overflow-hidden shadow-[0_10px_24px_-4px_rgba(0,0,0,0.8)] z-10">
+    <section id="hero" className="relative w-full min-h-[100vh] md:min-h-[118vh] flex items-start md:items-center rounded-b-[4rem] md:rounded-b-[5.5rem] overflow-hidden z-10">
 
       {/* Background */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
