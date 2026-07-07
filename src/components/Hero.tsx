@@ -19,8 +19,8 @@ export default function HeroSection() {
           className="object-cover"
           style={{ objectPosition: "80% 65%" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/70" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/70 md:from-black/60 md:via-black/40 md:to-black/85" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/20 md:from-black/80 md:via-black/20 md:to-black/40" />
       </div>
 
       {/* Content */}
