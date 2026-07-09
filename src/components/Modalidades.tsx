@@ -12,8 +12,10 @@ const modalidades = [
     description:
       "Habilitação para conduzir motos aquáticas. Ideal para quem quer liberdade e adrenalina nas águas de Salvador.",
     price: "R$ 599",
-    image: "/cta/gallery-01.webp",
+    image: "/jet.png",
     imageAlt: "JetSki nas águas de Salvador",
+    imagePosition: "object-[center_90%]",
+    imageScale: "scale-130",
     highlight: false,
   },
   {
@@ -22,8 +24,9 @@ const modalidades = [
     description:
       "Habilitação para conduzir lanchas de até 8 metros. Perfeita para passeios e navegação com conforto e segurança.",
     price: "R$ 599",
-    image: "/cta/gallery-03.webp",
+    image: "/lancha.png",
     imageAlt: "Lancha navegando na Baía de Todos os Santos",
+    imagePosition: "object-[center_70%]",
     highlight: false,
   },
   {
@@ -32,7 +35,9 @@ const modalidades = [
     description:
       "Combine JetSki e Lancha em uma única formação. A escolha de quem quer aproveitar o melhor do mundo náutico.",
     price: "R$ 1.099",
-    image: "/cta/gallery-05.webp",
+    image: "/jetski_lancha.png",
+    imagePosition: "object-[center_65%]",
+    imageScale: "scale-130",
     imageAlt: "JetSki e Lancha em Salvador",
     highlight: true,
   },
@@ -83,27 +88,27 @@ export default function ModalidadesSection() {
                 </div>
               )}
 
+              {/* Image */}
+              <div className="px-4 pt-4">
+                <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden">
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt}
+                    fill
+                    className={`object-cover ${item.imageScale ?? ""} ${item.imagePosition}`}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+                </div>
+              </div>
+
               {/* Top: tag + title */}
-              <div className="px-7 pt-7 pb-4">
+              <div className="px-7 pt-4 pb-4">
                 <span className="text-white/40 text-xs font-semibold uppercase tracking-widest">
                   {item.tag}
                 </span>
                 <h3 className="font-title font-bold text-white text-2xl md:text-[1.6rem] mt-1">
                   {item.title}
                 </h3>
-              </div>
-
-              {/* Image */}
-              <div className="px-4">
-                <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={item.imageAlt}
-                    fill
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-                </div>
               </div>
 
               {/* Description + price + CTA */}
@@ -146,7 +151,7 @@ export default function ModalidadesSection() {
                   rel="noopener noreferrer"
                   label="Quero me inscrever"
                   size="sm"
-                  className="w-full justify-center"
+                  className="w-full justify-center mt-2"
                 />
               </div>
             </motion.div>

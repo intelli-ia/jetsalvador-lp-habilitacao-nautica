@@ -2,6 +2,7 @@ import HeroSection from "@/components/Hero";
 import SocialProof from "@/components/SocialProof";
 import Services from "@/components/Services";
 import ModalidadesSection from "@/components/Modalidades";
+import PorQueJetSalvador from "@/components/PorQueJetSalvador";
 import Gallery from "@/components/Gallery";
 import About from "@/components/About";
 import TestimonialsScreenshots from "@/components/TestimonialsScreenshots";
@@ -15,6 +16,7 @@ export default function HomePage() {
       <SocialProof />
       <Services />
       <ModalidadesSection />
+      <PorQueJetSalvador />
       <Gallery />
       <About />
       <TestimonialsScreenshots />
