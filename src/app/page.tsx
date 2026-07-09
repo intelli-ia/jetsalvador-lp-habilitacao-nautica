@@ -3,6 +3,7 @@ import SocialProof from "@/components/SocialProof";
 import Services from "@/components/Services";
 import ModalidadesSection from "@/components/Modalidades";
 import PorQueJetSalvador from "@/components/PorQueJetSalvador";
+import DespachantaNautica from "@/components/DespachantaNautica";
 import Gallery from "@/components/Gallery";
 import About from "@/components/About";
 import TestimonialsScreenshots from "@/components/TestimonialsScreenshots";
@@ -17,6 +18,7 @@ export default function HomePage() {
       <Services />
       <ModalidadesSection />
       <PorQueJetSalvador />
+      <DespachantaNautica />
       <Gallery />
       <About />
       <TestimonialsScreenshots />

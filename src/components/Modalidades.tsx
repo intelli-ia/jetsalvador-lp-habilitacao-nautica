@@ -59,7 +59,7 @@ export default function ModalidadesSection() {
             Modalidades
           </span>
           <h2 className="font-title text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
-            Escolha a habilitação ideal
+            Escolha a habilitação ideal{" "}
             <br className="hidden md:block" />
             para você
           </h2>
