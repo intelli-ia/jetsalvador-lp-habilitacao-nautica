@@ -22,7 +22,7 @@ const barlow = Barlow_Condensed({
 
 export const metadata: Metadata = {
   title: "Jet Salvador",
-  description: "Passeios e aventuras náuticas em Salvador.",
+  description: "Habilitação para Arrais-Amador e Motonauta.",
   icons: {
     icon: [
       { url: '/favicon.ico' },
