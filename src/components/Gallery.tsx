@@ -63,7 +63,7 @@ export default function DesireSection() {
             viewport={{ once: true }}
           >
             <CTAButton
-              href="https://wa.me/557199891008"
+              href="https://wa.me/557199891008?text=Vim%20do%20site%20e%20gostaria%20de%20entender%20mais"
               target="_blank"
               rel="noopener noreferrer"
               label="Quero viver essa experiência"

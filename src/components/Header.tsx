@@ -67,7 +67,7 @@ export default function Header() {
 
         {/* CTA */}
         <Link
-          href="https://wa.me/557199891008"
+          href="https://wa.me/557199891008?text=Vim%20do%20site%20e%20gostaria%20de%20entender%20mais"
           target="_blank"
           rel="noopener noreferrer"
           className="flex-shrink-0 bg-[#00B8D9] hover:bg-[#00A6BF] text-white font-semibold text-sm rounded-full px-5 py-2 transition-colors duration-300"
