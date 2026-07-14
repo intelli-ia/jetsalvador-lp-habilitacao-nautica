@@ -17,6 +17,7 @@ const modalidades = [
     imagePosition: "object-[center_90%]",
     imageScale: "scale-130",
     highlight: false,
+    duration: "4h",
   },
   {
     tag: "Lancha",
@@ -28,6 +29,7 @@ const modalidades = [
     imageAlt: "Lancha navegando na Baía de Todos os Santos",
     imagePosition: "object-[center_70%]",
     highlight: false,
+    duration: "4h",
   },
   {
     tag: "Ambos",
@@ -40,6 +42,7 @@ const modalidades = [
     imageScale: "scale-130",
     imageAlt: "JetSki e Lancha em Salvador",
     highlight: true,
+    duration: "6h",
   },
 ];
 
@@ -119,7 +122,7 @@ export default function ModalidadesSection() {
                   </p>
                   <ul className="flex flex-col gap-2 mt-1">
                     {[
-                      "4h de aulas práticas e teóricas incluídas",
+                      `${item.duration} de aulas práticas e teóricas incluídas`,
                       "Apostilas e simulados para se preparar",
                       "Certificado de conclusão emitido",
                       "Suporte e acompanhamento pós-curso",
