@@ -14,16 +14,16 @@ const faqs = [
     a: "Pelo contrário! Tirar sua habilitação náutica costuma ter um custo menor do que tirar a CNH de carro. Com validade de 10 anos, na JetSalvador o valor do pacote cobre todo o processo, sem taxas surpresas no meio do caminho.",
   },
   {
-    q: "O despachante náutico está incluso no processo?",
-    a: "Sim! A JetSalvador cuida de todo o processo burocrático por você. Somos despachantes náuticos credenciados e resolvemos toda a papelada junto à Marinha, sem que você precise se preocupar com nada disso. Do início ao fim, é tudo com a gente.",
+    q: "A JetSalvador oferece serviços de despachante náutico?",
+    a: "Sim! A JetSalvador oferece o serviço de despachante náutico como uma opção adicional. Nos planos de habilitação, algumas etapas burocráticas junto à Marinha são resolvidas pelo próprio aluno. Mas, se preferir mais comodidade, você pode contratar o serviço de despachante e aí só precisa aparecer na Marinha no dia da prova. Basta perguntar sobre essa opção no momento da matrícula.",
   },
   {
     q: "O que exatamente está incluso no serviço da JetSalvador?",
-    a: "Tudo o que você precisa. Desde a parte burocrática (somos despachantes e resolvemos a papelada com a Marinha), até o material teórico focado na prova e as aulas práticas com nossos instrutores credenciados. Você não precisa correr atrás de nada por fora.",
+    a: "Tudo o que você precisa para tirar sua habilitação: material teórico constantemente atualizado, simulados com questões oficiais da Marinha para você treinar de verdade, e aulas práticas com nossos instrutores credenciados. Caso prefira delegar também a parte burocrática junto à Marinha, oferecemos o serviço de despachante náutico como opcional, assim você fica despreocupado do início ao fim.",
   },
   {
     q: "Posso alugar um Jet Ski pela JetSalvador depois de habilitado?",
-    a: "Com certeza! A JetSalvador oferece serviço de aluguel de embarcações e, para quem é aluno ou ex-aluno, há descontos especiais. Ou seja, você tira a habilitação com a gente e já sai navegando por um preço ainda melhor.",
+    a: "Com certeza! A JetSalvador é a sua porta de entrada para o mundo náutico. Ao se tornar aluno, você passa a fazer parte da nossa comunidade náutica de forma vitalícia. Nossa equipe segue disponível para te apoiar e, claro, nossos membros têm condições especiais no aluguel de embarcações. Você tira a habilitação com a gente e já sai navegando com quem te formou.",
   },
 ];
 
@@ -69,9 +69,8 @@ export default function FAQSection() {
                 <span className="font-title font-semibold text-[15px] md:text-[17px] text-[#1C1C1C] group-hover:text-[#00B8D9] transition-colors duration-200 leading-snug">
                   {faq.q}
                 </span>
-                <span className={`flex-shrink-0 w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
-                  open === i ? "bg-gradient-to-br from-[#00B8D9] to-[#00A6BF] rotate-45" : "bg-gray-100 group-hover:bg-[#00B8D9]/10"
-                }`}>
+                <span className={`flex-shrink-0 w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center transition-all duration-300 ${open === i ? "bg-gradient-to-br from-[#00B8D9] to-[#00A6BF] rotate-45" : "bg-gray-100 group-hover:bg-[#00B8D9]/10"
+                  }`}>
                   <svg className={`w-3.5 h-3.5 md:w-4 md:h-4 transition-colors duration-300 ${open === i ? "text-white" : "text-[#4B4B4B]"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                   </svg>
