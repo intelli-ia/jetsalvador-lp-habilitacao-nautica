@@ -27,6 +27,28 @@ export default function DespachantaNautica() {
               registro, habilitação, transferência e renovações: com agilidade,
               segurança e respaldo oficial para você navegar sem preocupações.
             </p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+              {[
+                "Inscrição para exames (Arrais e Mestre)",
+                "Transferência de propriedade de embarcação",
+                "Renovação da Carteira de Habilitação (CHA)",
+                "Inscrição inicial de embarcação nova",
+                "Renovação do TIE/TIEM",
+                "Segunda via da CHA",
+                "Segunda via do TIE/TIEM",
+                "Alteração de dados cadastrais",
+                "Licença de Estação de Navio (Anatel)",
+                "Agendamento de vistorias da Marinha",
+                "Seguro Obrigatório (DPEM)",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <svg className="flex-shrink-0 mt-0.5 w-4 h-4 text-[#00B8D9]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-white/65 text-[13px] leading-snug">{item}</span>
+                </li>
+              ))}
+            </ul>
             <div className="pt-2">
               <CTAButton
                 href="https://wa.me/557199891008?text=Vim%20do%20site%20e%20gostaria%20de%20entender%20mais"

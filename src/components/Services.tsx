@@ -14,7 +14,7 @@ const steps = [
   {
     number: "02",
     title: "Acesse as aulas teóricas\nsem sair de casa",
-    body: "Assista as aulas na modalidade online com professores oficiais da Marinha do Brasil do conforto da sua casa.",
+    body: "Assista às aulas online com conteúdo 100% atualizado, incluindo videoaulas e simulados com questões de provas reais da Marinha do Brasil.",
   },
   {
     number: "03",
