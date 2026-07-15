@@ -24,6 +24,17 @@ export default function DespachantaNautica() {
               <br />
               da Marinha.
             </h2>
+            {/* Mobile-only image */}
+            <div className="relative w-full h-[220px] rounded-2xl overflow-hidden md:hidden">
+              <Image
+                src="/seadoo_DPv2BqzDpaY_0.jpg"
+                alt="Jet Salvador despachante náutica credenciada pela Marinha do Brasil"
+                fill
+                quality={90}
+                className="object-cover object-top"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+            </div>
             <p className="text-white/55 text-[15px] leading-relaxed">
               Cuidamos de toda a documentação da sua embarcação: registro,
               habilitação, transferência e renovações, com agilidade, segurança e respaldo oficial para você navegar sem preocupações.
@@ -63,7 +74,7 @@ export default function DespachantaNautica() {
           </div>
 
           {/* Right: image */}
-          <div className="relative md:w-1/2 min-h-[260px] md:min-h-0">
+          <div className="relative hidden md:block md:w-1/2 md:min-h-0">
             <div className="absolute inset-4 md:inset-x-5 md:top-14 md:bottom-14 rounded-2xl overflow-hidden">
               <Image
                 src="/seadoo_DPv2BqzDpaY_0.jpg"
