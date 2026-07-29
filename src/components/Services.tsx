@@ -160,7 +160,7 @@ export default function ProcessSection() {
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 hidden md:block">
           <Image
-            src="/222222222222222222.webp"
+            src="/casal-jetski.webp"
             alt="Casal se divertindo no jet ski"
             fill
             className="object-cover object-center"
@@ -169,7 +169,7 @@ export default function ProcessSection() {
         </div>
         <div className="absolute inset-0 md:hidden">
           <Image
-            src="/222222222222222222.webp"
+            src="/casal-jetski.webp"
             alt="Casal se divertindo no jet ski"
             fill
             className="object-cover object-[30%_70%]"
